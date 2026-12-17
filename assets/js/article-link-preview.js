@@ -79,6 +79,7 @@
 
   function scheduleShow(link) {
     hidePopup();
+    if (link._quietUntil > performance.now()) return;   /* 剛關閉預覽窗，不要立刻彈出小窗 */
     activeLink = link;
     const previewPromise = loadPreview(link);
     if (!previewPromise) return;
@@ -105,6 +106,7 @@
     link.addEventListener('pointerenter', () => scheduleShow(link));
     link.addEventListener('pointerleave', scheduleHide);
     link.addEventListener('focus', () => scheduleShow(link));
+    link.addEventListener('click', hidePopup);
     link.addEventListener('blur', scheduleHide);
   });
 

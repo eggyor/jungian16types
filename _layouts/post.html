@@ -205,9 +205,10 @@
   })();
   </script>
   {% include footer.html %}
+  {% include article-modal.html %}
   {% if page.categories contains '理論文章' %}<script type="application/json" id="glossary-data">{{ site.data.glossary | jsonify | replace: '<', '\u003c' }}</script>
   <script src="{{ '/assets/js/glossary.js?v=20261218' | relative_url }}" defer></script>
-  <script src="{{ '/assets/js/article-link-preview.js?v=20261218' | relative_url }}" defer></script>{% endif %}
+  <script src="{{ '/assets/js/article-link-preview.js?v=20261218b' | relative_url }}" defer></script>{% endif %}
   <script>
   (function(){
     const block=document.querySelector('.share-block');

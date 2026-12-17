@@ -1,0 +1,29 @@
+/* 文章預覽窗：外觀跟理論文章字典一致 */
+.apv-lock{overflow:hidden}
+.apv{width:640px;max-width:calc(100vw - 32px);max-height:calc(100vh - 48px);margin:auto;overflow:auto;box-sizing:border-box;padding:16px 24px 20px;border:1px solid #ded7c8;border-radius:8px;background:#fbfaf6;color:#454a43;font-family:var(--cj-font-family,"Noto Serif TC",serif);line-height:1.5}
+.apv::backdrop{background:rgba(23,38,40,.52)}
+.apv *{box-sizing:border-box}
+.apv [hidden]{display:none}
+.apv-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:2px solid #ded7c8}
+.apv-where{padding:4px 12px;border-radius:4px;background:#eee8d9;font-size:14px}
+.apv-x{width:44px;height:44px;border:0;background:none;color:inherit;font-size:28px;line-height:1;cursor:pointer}
+.apv h2{margin:14px 0 0;font-size:25px;font-weight:600;line-height:1.35;color:#30483b}
+.apv-en{margin:2px 0 0;font-style:italic;font-size:15px;color:#7c5f30}
+.apv-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.apv-meta span{padding:1px 10px;border:1px solid #cfc4aa;border-radius:999px;font-size:13.5px}
+.apv-text{display:flex;flex-direction:column;gap:5px;margin-top:14px}
+.apv-text p{margin:0;font-size:16px;line-height:1.7;white-space:pre-line}
+.apv-text p.li{padding-left:1.1em;text-indent:-1.1em}
+.apv-act{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.apv-close,.apv-read{display:inline-flex;align-items:center;min-height:42px;padding:0 22px;border-radius:4px;font:inherit;font-size:15px;cursor:pointer}
+.apv-close{border:1px solid #cfc4aa;background:none;color:inherit}
+.apv .apv-read{border:0;background:#30483b;color:#fbfaf6;font-weight:700;text-decoration:none}
+.apv .apv-read:hover{background:#4d6854}
+.apv :focus-visible{outline:3px solid #a7833e;outline-offset:2px}
+html[data-theme="night"] .apv{background:#111b2d;border-color:#51472f;color:#dfe6f0}
+html[data-theme="night"] .apv-top{border-color:#33415c}
+html[data-theme="night"] .apv-where{background:#1d2c48}
+html[data-theme="night"] .apv h2{color:#e7c96f}
+html[data-theme="night"] .apv-en{color:#d8bd78}
+html[data-theme="night"] :is(.apv-meta span,.apv-close){border-color:#51607e}
+html[data-theme="night"] .apv .apv-read{background:#29466e;color:#f1d486}
