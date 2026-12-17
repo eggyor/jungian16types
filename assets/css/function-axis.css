@@ -1,0 +1,18 @@
+/* 功能對軸互動圖。顏色沿用 site-theme.css，夜間模式在最後。 */
+.ax{--light:var(--cj-paper-light);--head:#354f3d;--muted:#5f685f;--gold:var(--cj-gold);--goldt:#7a5c1e;--soft:var(--cj-green-soft);--on:#354f3d;--ont:#fcfaf5;margin:22px 0 26px}
+.ax *{box-sizing:border-box}
+.ax-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;margin-bottom:12px}
+.ax button.ax-end{min-height:46px;padding:4px 2px;border:0;background:none;color:var(--muted);font:inherit;font-size:18px;cursor:pointer;transition:color .2s}
+.ax button.ax-end b{font-size:21px;margin-right:4px}.ax button.ax-end.on{color:var(--goldt);font-weight:700}
+.ax input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:grab}
+.ax input[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--gold)}.ax input[type=range]::-moz-range-track{height:3px;background:var(--gold)}
+.ax input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-13.5px;border:3px solid var(--gold);border-radius:50%;background:var(--light)}
+.ax input[type=range]::-moz-range-thumb{width:24px;height:24px;border:3px solid var(--gold);border-radius:50%;background:var(--light)}
+.ax canvas{display:block;width:100%;height:min(440px,100vw);border-radius:6px;background:#1c2c23;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.ax-btns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 10px}
+.ax button.ax-b{min-height:46px;padding:8px 18px;border:1px solid var(--gold);border-radius:4px;background:var(--light);color:var(--head);font:inherit;font-size:16px;font-weight:600;line-height:1.3;cursor:pointer;touch-action:manipulation}
+.ax button.ax-b:hover{background:var(--soft)}.ax button.ax-b[aria-pressed=true]{background:var(--on);color:var(--ont)}
+.ax .ax-say{min-height:5.3em;margin:0}.ax .ax-say b{color:var(--head)}
+.ax button:focus-visible,.ax input:focus-visible{outline:3px solid var(--gold)!important;outline-offset:3px}
+@media(max-width:520px){.ax-bar{gap:8px}.ax button.ax-end{font-size:16px}.ax button.ax-end b{display:block;margin:0;line-height:1.2}.ax button.ax-b{padding:8px 13px}}
+html[data-theme="night"] .ax{--head:#e7c96f;--muted:#a6b2c5;--goldt:#e2bd63;--on:#29466e;--ont:#f1d486}
