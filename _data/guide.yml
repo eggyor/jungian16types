@@ -1,0 +1,138 @@
+# 新手導覽（/guide/）的全部內容。改次序、加文章、改簡介都在這裡，不用動版型。
+#
+# 網址會自動對照文章的 permalink：
+#   找到已發佈的文章 → 顯示連結、已讀圓圈和閱讀時間
+#   找不到          → 顯示「即將發佈」，不會變成壞連結
+# 所以三篇簡易比喻發佈時，只要文章 permalink 跟下面的 url 一樣，導覽頁就會自動開放。
+
+stations:
+  - name: 初衷
+    title: 為什麼要分類型
+    goal: 先知道類型學用來做什麼，也知道它不該用來做什麼。
+    items:
+      - { url: "/post-1392.html", title: "榮格類型學的初衷", note: "類型是用來看見自己的盲點，不是貼標籤" }
+    more:
+      - { url: "/post-2086.html", title: "榮格類型學「科學」嗎？" }
+
+  - name: 內外
+    title: 意識、能量與內外傾
+    goal: 先弄懂四個詞，之後每篇都會出現：主體、客體、意識、力比多。
+    items:
+      - { url: "/post-1464.html", title: "主體與客體是什麼？", note: "你在吃蛋糕：你是主體，蛋糕是客體" }
+      - { url: "/metaphor-consciousness-unconscious/", title: "簡易比喻：意識與無意識", note: "用一個比喻看懂心的兩面" }
+      - { url: "/metaphor-libido-functions/", title: "簡易比喻：力比多與功能", note: "心理能量怎樣流動，又怎樣變成功能" }
+      - { url: "/post-1471.html", title: "外傾類型", note: "能量向外，注意力放在客體本身" }
+      - { url: "/post-1487.html", title: "內傾類型", note: "能量向內，注意力放在客體留下的印象" }
+    more:
+      - { url: "/post-2164.html", title: "I 和 E 與社交內外向有關嗎？" }
+
+  - name: 四種功能
+    title: 理性兩種，非理性兩種
+    goal: 分得出邏輯、情感、感覺、直覺各自負責什麼。
+    items:
+      - { url: "/post-1508.html", title: "理性類型", note: "情感也屬於理性，跟日常用法不同" }
+      - { url: "/post-1537.html", title: "邏輯功能 T", note: "判斷客體是什麼" }
+      - { url: "/post-1545.html", title: "情感功能 F", note: "判斷客體的價值" }
+      - { url: "/post-1522.html", title: "非理性類型", note: "不是失控，而是直接接收" }
+      - { url: "/post-1551.html", title: "感覺功能 S", note: "感知客體的存在形式" }
+      - { url: "/post-1557.html", title: "直覺功能 N", note: "感知客體背後的隱藏連結" }
+
+  - name: 功能疊
+    title: 功能怎樣排成一個人
+    goal: 看得懂 Ti-Si-Ne-Fe 這種寫法，以及誰在意識、誰在無意識。
+    items:
+      - { url: "/post-1568.html", title: "意識與功能的分化過程", note: "四種功能按什麼次序發展出來" }
+      - { url: "/metaphor-auxiliary-function/", title: "簡易比喻：輔助功能", note: "第二功能怎樣幫主導功能做事" }
+      - { url: "/post-3253.html", title: "功能對軸與弱勢功能", note: "先讀前兩節，各類型的表現之後再查" }
+      - { url: "/post-1768.html", title: "類型功能疊對照表", note: "十六種類型的名稱與排列，當作查表用" }
+    more:
+      - { url: "/dominant-function-goal-auxiliary-tool/", title: "主導是目標，輔助是工具" }
+      - { url: "/post-3290.html", title: "輔助功能的內外傾態度" }
+      - { url: "/post-3298.html", title: "次弱勢功能是什麼？" }
+      - { url: "/alchemy/", title: "煉金工房：親手組一個功能疊" }
+
+  - name: 你的類型
+    title: 在八種類型中找到自己
+    goal: 先比較八種動力，再挑最像你的一種細讀。
+    items:
+      - { url: "/post-1574.html", title: "什麼是主導功能／力比多？", note: "一次看完八種類型各自在追求什麼" }
+      # 這一項代表「八篇類型描述讀其中一篇」，連到頁面下方的類型選擇區
+      - { url: "#type", title: "你的主導類型描述", note: "在下面選類型，八篇中讀一篇就好" }
+    more:
+      - { url: "/post-1586.html", title: "為何測驗不完全可靠" }
+      - { url: "/post-3399.html", title: "類型典型角色／名人列表" }
+
+  - name: 成長
+    title: 知道類型之後
+    goal: 類型不是終點。看看怎樣用它認識完整的自己。
+    items:
+      - { url: "/post-1580.html", title: "榮格類型學的建議與啟發", note: "分清主導功能、自我和自性" }
+    more:
+      - { url: "/post-3265.html", title: "阿尼瑪／阿尼姆斯是什麼？" }
+      - { url: "/post-2149.html", title: "判型帶來的自我認知與改變" }
+      - { url: "/post-3391.html", title: "類型學的局限" }
+
+# 「剛做完測驗」短路線。fn 對應測驗結果頁的 dominant_function。
+types:
+  - { code: "ET", fn: "Te", name: "外傾邏輯", letter: "T", attitude: "外傾", attitude_url: "/post-1471.html", function: "邏輯功能", function_url: "/post-1537.html", type_url: "/post-1638.html", inferior: "Fi", source_url: "/post-1648.html" }
+  - { code: "EF", fn: "Fe", name: "外傾情感", letter: "F", attitude: "外傾", attitude_url: "/post-1471.html", function: "情感功能", function_url: "/post-1545.html", type_url: "/post-1657.html", inferior: "Ti", source_url: "/post-1663.html" }
+  - { code: "ES", fn: "Se", name: "外傾感覺", letter: "S", attitude: "外傾", attitude_url: "/post-1471.html", function: "感覺功能", function_url: "/post-1551.html", type_url: "/post-1669.html", inferior: "Ni", source_url: "/post-1675.html" }
+  - { code: "EN", fn: "Ne", name: "外傾直覺", letter: "N", attitude: "外傾", attitude_url: "/post-1471.html", function: "直覺功能", function_url: "/post-1557.html", type_url: "/post-1681.html", inferior: "Si", source_url: "/post-1687.html" }
+  - { code: "IT", fn: "Ti", name: "內傾邏輯", letter: "T", attitude: "內傾", attitude_url: "/post-1487.html", function: "邏輯功能", function_url: "/post-1537.html", type_url: "/post-1693.html", inferior: "Fe", source_url: "/post-1699.html" }
+  - { code: "IF", fn: "Fi", name: "內傾情感", letter: "F", attitude: "內傾", attitude_url: "/post-1487.html", function: "情感功能", function_url: "/post-1545.html", type_url: "/post-1705.html", inferior: "Te", source_url: "/post-1711.html" }
+  - { code: "IS", fn: "Si", name: "內傾感覺", letter: "S", attitude: "內傾", attitude_url: "/post-1487.html", function: "感覺功能", function_url: "/post-1551.html", type_url: "/post-1717.html", inferior: "Ne", source_url: "/post-1723.html" }
+  - { code: "IN", fn: "Ni", name: "內傾直覺", letter: "N", attitude: "內傾", attitude_url: "/post-1487.html", function: "直覺功能", function_url: "/post-1557.html", type_url: "/post-1729.html", inferior: "Se", source_url: "/post-1735.html" }
+
+# 由 MBTI、八維或 16p 過來
+mbti:
+  - { url: "/post-2094.html", title: "經典榮格跟 MBTI／16p 互通嗎？", note: "最短的答案：不互通，以及原因" }
+  - { url: "/post-2108.html", title: "經典榮格 vs MBTI／榮格八維", note: "功能疊和 J、P 命名差在哪裡" }
+  - { url: "/post-2123.html", title: "經典榮格 vs 16P", note: "16p 其實建基於大五人格" }
+  - { url: "/post-3290.html", title: "輔助功能的內外傾態度", note: "為什麼這裡是 Fi-Ni，不是 Fi-Ne" }
+
+# 按疑問找文章
+questions:
+  - title: 直覺 N 的迷思
+    items:
+      - { url: "/postmodern-anti-essentialism-ni/", title: "Ni 真的能看透本質嗎？" }
+      - { url: "/post-2194.html", title: "N 人就是有深度，S 人就是膚淺？" }
+      - { url: "/post-3890.html", title: "N 人比較「抽象」嗎？" }
+      - { url: "/post-3368.html", title: "N 人的想像力比較強？" }
+      - { url: "/post-2208.html", title: "Se 很衝動，那 Ni 就很理性？" }
+  - title: 情感 F 的迷思
+    items:
+      - { url: "/post-2157.html", title: "F 人更情緒化嗎？" }
+      - { url: "/post-2215.html", title: "Fi = Follow Your Heart？" }
+      - { url: "/post-2171.html", title: "關於 Fi-Ti 雙高的問題" }
+  - title: 感覺 S 與邏輯 T 的迷思
+    items:
+      - { url: "/post-3361.html", title: "Si 是遵循傳統或習慣嗎？" }
+      - { url: "/post-3834.html", title: "Te 代表效率快嗎？" }
+      - { url: "/post-2178.html", title: "如何區分 Te 和 Se？" }
+  - title: 內傾與外傾的迷思
+    items:
+      - { url: "/post-2164.html", title: "I 和 E 與社交內外向有關嗎？" }
+      - { url: "/post-2186.html", title: "外傾主導代表沒主見嗎？" }
+      - { url: "/post-3870.html", title: "雙內傾會變得「自閉」嗎？" }
+  - title: 關於類型本身
+    items:
+      - { url: "/post-2142.html", title: "人格類型會變嗎？" }
+      - { url: "/post-2201.html", title: "我很奇怪，所以是稀有類型？" }
+      - { url: "/post-3636.html", title: "類型與創傷有關嗎？" }
+      - { url: "/post-3342.html", title: "類型之間的相處契合度" }
+  - title: 用比喻看功能軸
+    items:
+      - { url: "/post-3794.html", title: "Ti-Fe：社會語言學" }
+      - { url: "/post-3825.html", title: "Fi-Te：人權與法治" }
+      - { url: "/post-3769.html", title: "Si-Ne：量子物理學" }
+      - { url: "/post-3787.html", title: "Ni-Se：李小龍 Be Water" }
+
+# 七個分類（篇數自動計算）
+categories:
+  - { url: "/theory/basics/", title: "基礎概念101", note: "所有基本用詞，主線大部分文章都在這裡" }
+  - { url: "/theory/types/", title: "類型描述", note: "四種功能與八種類型，連同榮格的類型原文" }
+  - { url: "/theory/sources/", title: "榮格原文", note: "《心理類型》的詞條，讀到不懂的詞時當字典查" }
+  - { url: "/theory/compare/", title: "系統對比", note: "跟 MBTI、九型人格、社會人格學等比較" }
+  - { url: "/theory/faq/", title: "常見問題", note: "逐一回應流行的刻板印象" }
+  - { url: "/theory/people/", title: "人物分析", note: "用角色和名人看理論怎樣應用" }
+  - { url: "/theory/commentary/", title: "站主銳評", note: "蛋編的個人觀點與延伸思考" }

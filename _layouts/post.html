@@ -110,6 +110,7 @@
       </header>
       {% if page.cover %}<img class="cover" src="{{ page.cover | relative_url | escape }}" alt="{{ page.cover_alt | default: page.title | escape }}"{% if page.cover_width and page.cover_height %} width="{{ page.cover_width }}" height="{{ page.cover_height }}"{% endif %} decoding="async" fetchpriority="high">{% endif %}
       <div class="article-body">{{ content }}</div>
+      {% include guide-nav.html %}
             {% capture article_share_url %}https://jungian16types.com{{ page.url }}{% endcapture %}
       {% capture article_share_text %}{{ page.title }} {{ article_share_url | strip }}{% endcapture %}
       <section class="share-block" aria-labelledby="share-heading" data-share-url="{{ article_share_url | strip | escape }}">

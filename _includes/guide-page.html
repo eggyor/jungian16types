@@ -1,0 +1,157 @@
+{%- assign guide = site.data.guide -%}
+{%- assign total = 0 -%}{%- assign total_minutes = 0 -%}
+{%- for station in guide.stations -%}{%- for item in station.items -%}
+  {%- if item.url == '#type' -%}{%- assign total = total | plus: 1 -%}{%- assign total_minutes = total_minutes | plus: 3 -%}
+  {%- else -%}{%- assign article = site.posts | where: "url", item.url | first -%}
+    {%- if article -%}{%- assign minutes = article.content | strip_html | strip_newlines | remove: " " | size | divided_by: 400.0 | round | at_least: 1 -%}{%- assign total = total | plus: 1 -%}{%- assign total_minutes = total_minutes | plus: minutes -%}{%- endif -%}
+  {%- endif -%}
+{%- endfor -%}{%- endfor -%}
+{%- assign total_minutes = total_minutes | divided_by: 5.0 | round | times: 5 -%}
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }}｜{{ site.title | escape }}</title>
+<meta name="description" content="{{ page.description | escape }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:locale" content="zh_HK">
+<meta property="og:title" content="{{ page.title | escape }}">
+<meta property="og:description" content="{{ page.description | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ '/img/logo2.jpeg' | absolute_url }}">
+<script>document.documentElement.className += ' gd-js';</script>
+<link rel="stylesheet" href="{{ '/assets/css/site-chrome.css' | relative_url }}">
+{% include site-theme-links.html %}
+<link rel="stylesheet" href="{{ '/assets/css/guide.css?v=20261217' | relative_url }}">
+<noscript><style>.gd .gd-path[hidden]{display:block}</style></noscript>
+{% include seo-canonical.html %}
+</head>
+<body class="gd-body">
+{% include header.html %}
+<main class="gd" id="guide" data-guide>
+
+<section class="gd-hero">
+  <div class="gd-wrap">
+    <h1>新手導覽</h1>
+    <p class="gd-lead"><span class="gd-d">網站有一百多篇文章，不必全部讀完。</span>照著主線走六站、{{ total }} 篇文章，大約 {{ total_minutes }} 分鐘，就能看懂自己的類型描述在說什麼。</p>
+    <div class="gd-entries">
+      <a class="gd-entry" href="#s1"><strong>我是第一次接觸</strong><span class="gd-d">不需要任何基礎，從榮格為什麼要分類型開始。</span><em class="gd-d">由第一站開始 ↓</em><i class="gd-m" aria-hidden="true">↓</i></a>
+      <a class="gd-entry" href="#quiz"><strong>我剛做完測驗</strong><span class="gd-d">選出你的主導類型，拿一條六篇的短路線。</span><em class="gd-d">選我的類型 ↓</em><i class="gd-m" aria-hidden="true">↓</i></a>
+      <a class="gd-entry" href="#mbti"><strong>我懂 MBTI 或八維</strong><span class="gd-d">先看三套系統差在哪裡，再接回主線。</span><em class="gd-d">看轉換路線 ↓</em><i class="gd-m" aria-hidden="true">↓</i></a>
+    </div>
+  </div>
+</section>
+
+<section class="gd-light" aria-labelledby="route-h">
+  <div class="gd-wrap">
+    <div class="gd-head gd-head-split" data-reveal>
+      <div>
+        <h2 id="route-h">主線：六站讀懂類型學</h2>
+        <p><span class="gd-d">六站按概念的先後排好，後面的會用到前面的詞。</span>讀完一篇就按一下圓圈做記號，下次回來知道讀到哪裡。</p>
+      </div>
+      <p class="gd-progress" aria-live="polite">已讀 <span data-done>0</span> / {{ total }} 篇</p>
+    </div>
+    <nav class="gd-map gd-d" aria-label="六站總覽">
+      {% for station in guide.stations %}<a href="#s{{ forloop.index }}" data-reveal style="--i:{{ forloop.index0 }}"><span>第 {{ forloop.index }} 站</span><strong>{{ station.name }}</strong></a>{% endfor %}
+    </nav>
+
+    {% for station in guide.stations %}
+    <section class="gd-st{% if forloop.first %} is-open{% endif %}" id="s{{ forloop.index }}" data-station>
+      <h3 class="gd-m"><button type="button" class="gd-fold" data-fold aria-controls="s{{ forloop.index }}-list" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"><span class="gd-n">{{ forloop.index }}</span><span class="gd-fold-t">{{ station.title }}</span><span class="gd-count" data-count></span><span class="gd-sign" aria-hidden="true"></span></button></h3>
+      <div class="gd-intro gd-d" data-reveal>
+        <span class="gd-kicker">第 {{ forloop.index }} 站</span>
+        <h3>{{ station.title }}</h3>
+        <p>{{ station.goal }}</p>
+      </div>
+      <div class="gd-list" id="s{{ forloop.index }}-list">
+        {% for item in station.items %}
+        {%- assign article = nil -%}{%- assign live = false -%}{%- assign minutes = 3 -%}{%- assign key = item.url -%}{%- assign href = item.url | relative_url -%}
+        {%- if item.url == '#type' -%}{%- assign live = true -%}{%- assign key = 'type' -%}{%- assign href = '#quiz' -%}
+        {%- else -%}{%- assign article = site.posts | where: "url", item.url | first -%}{%- if article -%}{%- assign live = true -%}{%- assign minutes = article.content | strip_html | strip_newlines | remove: " " | size | divided_by: 400.0 | round | at_least: 1 -%}{%- endif -%}{%- endif -%}
+        {% if live %}<div class="gd-row" data-reveal style="--i:{{ forloop.index0 }}">
+          <button type="button" class="gd-check" data-read="{{ key | escape }}" aria-pressed="false" aria-label="標為已讀：{{ item.title | escape }}"><span><svg aria-hidden="true" viewBox="0 0 12 12"><path d="M2 6.5 5 9.5 10 3"/></svg></span></button>
+          <a href="{{ href }}"><span class="gd-row-t"><strong>{{ item.title }}</strong><span class="gd-d">{{ item.note }}</span></span><span class="gd-min"><span class="gd-d">約 </span>{{ minutes }} 分鐘</span></a>
+        </div>{% else %}<div class="gd-row gd-soon" data-reveal style="--i:{{ forloop.index0 }}">
+          <span class="gd-check" aria-hidden="true"><span></span></span>
+          <div><span class="gd-row-t"><strong>{{ item.title }}</strong><span class="gd-d">{{ item.note }}</span></span><span class="gd-min">即將發佈</span></div>
+        </div>{% endif %}
+        {% endfor %}
+        {% if station.more %}<p class="gd-more" data-reveal>想再深入：{% for item in station.more %}<a href="{{ item.url | relative_url }}">{{ item.title }}</a> {% endfor %}</p>{% endif %}
+      </div>
+    </section>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="quiz" class="gd-anchor" aria-labelledby="quiz-h">
+  <div class="gd-wrap gd-quiz">
+    <div class="gd-pick" data-reveal>
+      <h2 id="quiz-h">剛做完測驗？由你的類型讀起</h2>
+      <p>選出你的主導類型。測驗結果只是一個假設，這六篇讓你自己驗證它。</p>
+      <div class="gd-types" role="group" aria-label="主導類型">
+        {% for type in guide.types %}<button type="button" class="gd-type" data-type="{{ type.code }}" data-fn="{{ type.fn }}" aria-pressed="{% if type.code == 'IT' %}true{% else %}false{% endif %}"><strong>{{ type.code }}</strong><span>{{ type.name }}</span></button>{% endfor %}
+      </div>
+    </div>
+    <div class="gd-paths" data-reveal style="--i:2">
+      {% for type in guide.types %}
+      <div class="gd-path" data-path="{{ type.code }}"{% unless type.code == 'IT' %} hidden{% endunless %}>
+        <h3>{{ type.code }} {{ type.name }}的短路線</h3>
+        <ol>
+          <li><a href="{{ '/post-1586.html' | relative_url }}"><strong>為何測驗不完全可靠</strong><span class="gd-d">先知道這個結果可以信幾分</span></a></li>
+          <li><a href="{{ type.attitude_url | relative_url }}"><strong>{{ type.attitude }}類型</strong><span class="gd-d">第一個字母 {{ type.code | slice: 0 }} 的意思，跟社交無關</span></a></li>
+          <li><a href="{{ type.function_url | relative_url }}"><strong>{{ type.function }}</strong><span class="gd-d">第二個字母 {{ type.letter }} 的意思</span></a></li>
+          <li><a href="{{ type.type_url | relative_url }}"><strong>{{ type.name }}類型</strong><span class="gd-d">兩者合起來，就是你的主導類型</span></a></li>
+          <li><a href="{{ '/post-3253.html' | relative_url }}"><strong>功能對軸與弱勢功能</strong><span class="gd-d">看 {{ type.code }} 那一節：你的弱勢功能是 {{ type.inferior }}</span></a></li>
+          <li><a href="{{ type.source_url | relative_url }}"><strong>榮格原文：{{ type.name }}類型</strong><span class="gd-d">篇幅較長，留到最後對照</span></a></li>
+        </ol>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="mbti" class="gd-deep gd-anchor" aria-labelledby="mbti-h">
+  <div class="gd-wrap">
+    <div class="gd-head" data-reveal>
+      <h2 id="mbti-h">由 MBTI、八維或 16p 過來</h2>
+      <p>這裡的 INFP 跟你熟悉的 INFP 不是同一回事。先讀這四篇，再由<a href="#s2">第 2 站</a>接回主線。</p>
+    </div>
+    <div class="gd-mbti">
+      {% for item in guide.mbti %}<a href="{{ item.url | relative_url }}" data-reveal style="--i:{{ forloop.index0 }}"><strong>{{ item.title }}</strong><span class="gd-d">{{ item.note }}</span></a>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="faq-h">
+  <div class="gd-wrap">
+    <div class="gd-head" data-reveal>
+      <h2 id="faq-h">心裡有疑問？直接找那一篇</h2>
+      <p class="gd-d">這些文章不用按次序讀，讀過前三站會更容易明白。</p>
+    </div>
+    <div class="gd-faq">
+      {% for group in guide.questions %}
+      <div class="gd-q" data-reveal style="--i:{{ forloop.index0 | modulo: 3 }}">
+        <h3 class="gd-m"><button type="button" class="gd-fold" data-fold aria-controls="q{{ forloop.index }}-list" aria-expanded="false"><span class="gd-fold-t">{{ group.title }}</span><span class="gd-sign" aria-hidden="true"></span></button></h3>
+        <h3 class="gd-d">{{ group.title }}</h3>
+        <ul class="gd-list" id="q{{ forloop.index }}-list">{% for item in group.items %}<li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>{% endfor %}</ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="gd-light" aria-labelledby="map-h">
+  <div class="gd-wrap">
+    <h2 id="map-h" data-reveal>整個網站怎麼分</h2>
+    <div class="gd-cats">
+      {% for item in guide.categories %}{% assign category_posts = site.posts | where: "subcategory", item.title %}<a href="{{ item.url | relative_url }}" data-reveal style="--i:{{ forloop.index0 }}"><strong>{{ item.title }}</strong><span class="gd-d">{{ item.note }}</span><em>{{ category_posts.size }} 篇</em></a>{% endfor %}
+    </div>
+  </div>
+</section>
+</main>
+{% include footer.html %}
+<script src="{{ '/assets/js/guide.js?v=20261217' | relative_url }}" defer></script>
+</body>
+</html>

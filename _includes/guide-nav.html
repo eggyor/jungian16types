@@ -1,0 +1,26 @@
+{%- comment -%} 主線文章底部的「上一篇／下一篇」。次序讀取 _data/guide.yml，未發佈的文章會自動略過；不在主線的文章不會輸出任何內容。 {%- endcomment -%}
+{%- assign guide = site.data.guide -%}
+{%- assign guide_key = page.url -%}
+{%- for type in guide.types -%}{%- if type.type_url == page.url -%}{%- assign guide_key = '#type' -%}{%- endif -%}{%- endfor -%}
+{%- assign guide_prev = nil -%}{%- assign guide_next = nil -%}{%- assign guide_last = nil -%}{%- assign guide_found = false -%}
+{%- for station in guide.stations -%}
+  {%- assign station_number = forloop.index -%}
+  {%- for item in station.items -%}
+    {%- assign guide_live = true -%}
+    {%- unless item.url == '#type' -%}{%- assign guide_article = site.posts | where: "url", item.url | first -%}{%- unless guide_article -%}{%- assign guide_live = false -%}{%- endunless -%}{%- endunless -%}
+    {%- if guide_live -%}
+      {%- if guide_found and guide_next == nil -%}{%- assign guide_next = item -%}{%- endif -%}
+      {%- if item.url == guide_key -%}{%- assign guide_found = true -%}{%- assign guide_prev = guide_last -%}{%- assign guide_station = station -%}{%- assign guide_station_number = station_number -%}{%- endif -%}
+      {%- assign guide_last = item -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- if guide_found -%}
+<nav class="guide-nav" aria-label="新手導覽次序">
+  <p><a href="{{ '/guide/' | relative_url }}#s{{ guide_station_number }}">新手導覽</a><span>第 {{ guide_station_number }} 站：{{ guide_station.title }}</span></p>
+  <div>
+    {% if guide_prev %}<a class="guide-nav-link" rel="prev" href="{% if guide_prev.url == '#type' %}{{ '/guide/' | relative_url }}#quiz{% else %}{{ guide_prev.url | relative_url }}{% endif %}"><small>← 上一篇</small><strong>{{ guide_prev.title }}</strong></a>{% endif %}
+    {% if guide_next %}<a class="guide-nav-link guide-nav-next" rel="next" href="{% if guide_next.url == '#type' %}{{ '/guide/' | relative_url }}#quiz{% else %}{{ guide_next.url | relative_url }}{% endif %}"><small>下一篇 →</small><strong>{{ guide_next.title }}</strong></a>{% else %}<a class="guide-nav-link guide-nav-next" href="{{ '/guide/' | relative_url }}#faq-h"><small>主線讀完了 →</small><strong>按疑問找下一篇</strong></a>{% endif %}
+  </div>
+</nav>
+{%- endif -%}

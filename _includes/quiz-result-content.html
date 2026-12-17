@@ -7,6 +7,16 @@
   <p class="result-preview type-preview">{{ result_articles.type_preview | strip_html | strip | escape }}<span class="result-ellipsis" aria-label="節錄未完">…</span></p>
   <a class="btn result-read" href="{{ result_articles.type_url | relative_url }}">閱讀類型描述全文<span class="result-arrow" aria-hidden="true">→</span></a>
 </section>
+{% for type in site.data.guide.types %}{% if type.fn == page.dominant_function %}<section class="result-section result-guide">
+  <p class="result-kicker">接下來怎麼讀</p>
+  <p>{{ type.code }} {{ type.name }}是一個假設。先弄懂兩個字母，再決定像不像你。</p>
+  <ol>
+    <li><a href="{{ type.attitude_url | relative_url }}">{{ type.attitude }}類型</a></li>
+    <li><a href="{{ type.function_url | relative_url }}">{{ type.function }}</a></li>
+    <li><a href="{{ type.type_url | relative_url }}">{{ type.name }}類型</a></li>
+  </ol>
+  <a class="btn result-read" href="{{ '/guide/' | relative_url }}?type={{ type.fn }}#quiz">看 {{ type.code }} 的完整短路線<span class="result-arrow" aria-hidden="true">→</span></a>
+</section>{% endif %}{% endfor %}
 <section class="result-section jung-section">
   <p class="result-kicker">榮格原文節錄</p>
   <h3>{{ jung_article.title | escape }}</h3>
