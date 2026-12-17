@@ -15,7 +15,7 @@
 .gd .gd-light{background:var(--cj-paper-light);border-block:1px solid var(--cj-line)}
 .gd .gd-deep{background:var(--cj-paper-deep)}
 .gd .gd-st{scroll-margin-top:var(--gd-top)}
-.gd .gd-panel{scroll-margin-top:calc(var(--gd-top) + 92px);background:var(--cj-paper-light);border-bottom:1px solid var(--cj-line)}
+.gd .gd-panel{scroll-margin-top:calc(var(--gd-top) + 62px);background:var(--cj-paper-light);border-bottom:1px solid var(--cj-line)}
 .gd h1{font-size:38px;font-weight:400;letter-spacing:.04em;line-height:1.25;color:var(--gd-head)}
 .gd h2{font-size:25px;font-weight:600;line-height:1.35;color:var(--gd-head);text-wrap:balance;scroll-margin-top:calc(var(--gd-top) + 24px)}
 .gd h3{font-weight:600;color:var(--gd-head)}
@@ -26,24 +26,19 @@
 .gd-m{display:none!important}
 
 /* 開場與三條路線的分頁；data-gd-tab 由 guide-page.html 開頭的程式和 guide.js 設定，沒有 JavaScript 時三條路線全部顯示 */
-.gd .gd-hero .gd-wrap{padding-block:24px 0}
-.gd .gd-title{display:flex;align-items:center;gap:32px}
-.gd .gd-title h1{flex:none}
-.gd .gd-lead{max-width:44em;font-size:16px;line-height:1.7;color:var(--gd-text)}
-.gd .gd-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+.gd .gd-hero .gd-wrap{padding-block:18px 0}
+.gd .gd-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
 .gd .gd-hero{border-bottom:1px solid var(--cj-gold)}
 .gd .gd-tab{position:relative;display:flex;flex-direction:column;gap:1px;padding:10px 16px 11px;border:1px solid var(--cj-line);border-bottom:0;border-radius:6px 6px 0 0;transition:background-color .2s ease}
+.gd a.gd-tab:focus-visible{outline-width:2px!important;outline-offset:-7px}
 .gd .gd-tab:hover{background:var(--cj-green-soft)}
 .gd .gd-tab strong{font-size:18px;color:var(--gd-head)}
-.gd .gd-tab span{font-size:14px;line-height:1.6;color:var(--gd-text)}
 html[data-gd-tab="route"] .gd [data-tab="route"],html[data-gd-tab="quiz"] .gd [data-tab="quiz"],html[data-gd-tab="mbti"] .gd [data-tab="mbti"]{margin-bottom:-1px;padding-bottom:12px;border-color:var(--cj-gold);background:var(--cj-paper-light);box-shadow:inset 0 3px var(--cj-gold)}
 html[data-gd-tab] .gd .gd-panel{display:none}
 html[data-gd-tab="route"] .gd [data-panel="route"],html[data-gd-tab="quiz"] .gd [data-panel="quiz"],html[data-gd-tab="mbti"] .gd [data-panel="mbti"]{display:block}
 
 /* 主線 */
-.gd .gd-head-split{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:16px}
-.gd .gd-head-split>div{display:flex;flex-direction:column;gap:4px}
-.gd .gd-head-split>div p{max-width:none}
+.gd .gd-head-split{flex-direction:row;align-items:baseline;justify-content:space-between;gap:32px;margin-bottom:10px}
 .gd .gd-head .gd-progress{flex:none;font-weight:600;color:var(--gd-head)}
 .gd .gd-st{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:36px;padding-block:14px;border-top:1px solid var(--cj-line)}
 .gd .gd-intro{display:flex;flex-direction:column;gap:2px;padding-top:6px}
@@ -105,7 +100,6 @@ html:not(.gd-js) .gd button.gd-check{visibility:hidden}
 @media(max-width:1000px) and (min-width:761px){
   .gd .gd-st{grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:24px}
   .gd .gd-row-t,.gd .gd-path a,.gd .gd-cats{grid-template-columns:minmax(0,1fr)}
-  .gd .gd-title{gap:20px}
   .gd .gd-quiz{gap:36px}
   .gd .gd-mbti,.gd .gd-faq{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -116,11 +110,10 @@ html:not(.gd-js) .gd button.gd-check{visibility:hidden}
   .gd-m{display:block!important}
   .gd .gd-wrap{padding:26px 18px}
   .gd .gd-hero .gd-wrap{padding:22px 18px 0}
-  .gd .gd-title{display:block}
   .gd h1{font-size:34px}
-  .gd .gd-lead{margin-top:6px}
   .gd .gd-head,.gd .gd-head-split{margin-bottom:12px}
-  .gd .gd-head-split{flex-direction:column;align-items:flex-start;gap:10px}
+  .gd .gd-head-split{gap:12px}
+  .gd .gd-head-split h2{font-size:22px}
   .gd .gd-tabs{gap:6px;margin-top:16px}
   .gd .gd-tab{justify-content:center;min-height:70px;padding:8px 6px!important;text-align:center}
   .gd .gd-tab strong{font-size:16px;line-height:1.4;text-wrap:balance}

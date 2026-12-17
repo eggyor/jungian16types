@@ -1,12 +1,11 @@
 {%- assign guide = site.data.guide -%}
-{%- assign total = 0 -%}{%- assign total_minutes = 0 -%}
+{%- assign total = 0 -%}
 {%- for station in guide.stations -%}{%- for item in station.items -%}
-  {%- if item.url == '#type' -%}{%- assign total = total | plus: 1 -%}{%- assign total_minutes = total_minutes | plus: 3 -%}
+  {%- if item.url == '#type' -%}{%- assign total = total | plus: 1 -%}
   {%- else -%}{%- assign article = site.posts | where: "url", item.url | first -%}
-    {%- if article -%}{%- assign minutes = article.content | strip_html | strip_newlines | remove: " " | size | divided_by: 400.0 | round | at_least: 1 -%}{%- assign total = total | plus: 1 -%}{%- assign total_minutes = total_minutes | plus: minutes -%}{%- endif -%}
+    {%- if article -%}{%- assign total = total | plus: 1 -%}{%- endif -%}
   {%- endif -%}
 {%- endfor -%}{%- endfor -%}
-{%- assign total_minutes = total_minutes | divided_by: 5.0 | round | times: 5 -%}
 <!doctype html>
 <html lang="zh-Hant">
 <head>
@@ -24,7 +23,7 @@
 <script>(function(d,l){d.className+=' gd-js';d.setAttribute('data-gd-tab',l.hash==='#mbti'?'mbti':l.hash==='#quiz'||(!l.hash&&/[?&]type=/.test(l.search))?'quiz':'route')})(document.documentElement,location);</script>
 <link rel="stylesheet" href="{{ '/assets/css/site-chrome.css' | relative_url }}">
 {% include site-theme-links.html %}
-<link rel="stylesheet" href="{{ '/assets/css/guide.css?v=20261217b' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/guide.css?v=20261217c' | relative_url }}">
 <noscript><style>.gd .gd-path[hidden]{display:block}</style></noscript>
 {% include seo-canonical.html %}
 </head>
@@ -34,12 +33,11 @@
 
 <section class="gd-hero">
   <div class="gd-wrap">
-    <div class="gd-title"><h1>新手導覽</h1>
-    <p class="gd-lead"><span class="gd-d">網站有一百多篇文章，不必全部讀完。</span>照著主線走六站、{{ total }} 篇文章，大約 {{ total_minutes }} 分鐘，就能看懂自己的類型描述在說什麼。</p></div>
+    <h1>新手導覽</h1>
     <div class="gd-tabs" data-tabs aria-label="選擇路線">
-      <a class="gd-tab" id="tab-route" href="#route" data-tab="route"><strong>我是第一次接觸</strong><span class="gd-d">六站主線，由榮格為什麼要分類型開始</span></a>
-      <a class="gd-tab" id="tab-quiz" href="#quiz" data-tab="quiz"><strong>我剛做完測驗</strong><span class="gd-d">選出你的主導類型，拿一條六篇的短路線</span></a>
-      <a class="gd-tab" id="tab-mbti" href="#mbti" data-tab="mbti"><strong>我懂 MBTI 或八維</strong><span class="gd-d">先看三套系統差在哪裡，再接回主線</span></a>
+      <a class="gd-tab" id="tab-route" href="#route" data-tab="route"><strong>我是第一次接觸</strong></a>
+      <a class="gd-tab" id="tab-quiz" href="#quiz" data-tab="quiz"><strong>我剛做完測驗</strong></a>
+      <a class="gd-tab" id="tab-mbti" href="#mbti" data-tab="mbti"><strong>我懂 MBTI 或八維</strong></a>
     </div>
   </div>
 </section>
@@ -47,10 +45,7 @@
 <section id="route" class="gd-panel" data-panel="route" aria-labelledby="route-h">
   <div class="gd-wrap">
     <div class="gd-head gd-head-split" data-reveal>
-      <div>
-        <h2 id="route-h">主線：六站讀懂類型學</h2>
-        <p><span class="gd-d">六站按概念的先後排好，後面的會用到前面的詞。</span>讀完一篇就按一下圓圈做記號，下次回來知道讀到哪裡。</p>
-      </div>
+      <h2 id="route-h">主線：六站讀懂類型學</h2>
       <p class="gd-progress" aria-live="polite">已讀 <span data-done>0</span> / {{ total }} 篇</p>
     </div>
     {% for station in guide.stations %}
@@ -124,7 +119,6 @@
   <div class="gd-wrap">
     <div class="gd-head" data-reveal>
       <h2 id="faq-h">心裡有疑問？直接找那一篇</h2>
-      <p class="gd-d">這些文章不用按次序讀，讀過前三站會更容易明白。</p>
     </div>
     <div class="gd-faq">
       {% for group in guide.questions %}
@@ -148,6 +142,6 @@
 </section>
 </main>
 {% include footer.html %}
-<script src="{{ '/assets/js/guide.js?v=20261217b' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/guide.js?v=20261217c' | relative_url }}" defer></script>
 </body>
 </html>
