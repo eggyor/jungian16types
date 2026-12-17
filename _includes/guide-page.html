@@ -23,7 +23,7 @@
 <script>(function(d,l){d.className+=' gd-js';d.setAttribute('data-gd-tab',l.hash==='#mbti'?'mbti':l.hash==='#quiz'||(!l.hash&&/[?&]type=/.test(l.search))?'quiz':'route')})(document.documentElement,location);</script>
 <link rel="stylesheet" href="{{ '/assets/css/site-chrome.css' | relative_url }}">
 {% include site-theme-links.html %}
-<link rel="stylesheet" href="{{ '/assets/css/guide.css?v=20261217d' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/guide.css?v=20261218a' | relative_url }}">
 <noscript><style>.gd .gd-path[hidden]{display:block}</style></noscript>
 {% include seo-canonical.html %}
 </head>
@@ -107,7 +107,7 @@
   <div class="gd-wrap">
     <div class="gd-head" data-reveal>
       <h2 id="mbti-h">由 MBTI、八維或 16p 過來</h2>
-      <p>這裡的 INFP 跟你熟悉的 INFP 不是同一回事。先讀這四篇，再由<a href="#s2">第 2 站</a>接回主線。</p>
+      <p>這裡的 INFP 跟你熟悉的 INFP 不是同一回事。先讀這幾篇，再由<a href="#s2">第 2 站</a>接回主線。</p>
     </div>
     <div class="gd-mbti">
       {% for item in guide.mbti %}<a href="{{ item.url | relative_url }}" data-reveal style="--i:{{ forloop.index0 }}"><strong>{{ item.title }}{% include guide-badge.html url=item.url %}</strong><span class="gd-d">{{ item.note }}</span></a>{% endfor %}

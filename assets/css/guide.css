@@ -84,7 +84,7 @@ html:not(.gd-js) .gd button.gd-check{visibility:hidden}
 .gd .gd-path a span{font-size:15px;line-height:1.7;color:var(--gd-text)}
 
 /* MBTI、疑問、分類 */
-.gd .gd-mbti{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.gd .gd-mbti{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .gd .gd-mbti a{display:flex;flex-direction:column;gap:6px;padding-top:14px;border-top:2px solid var(--gd-mark)}
 .gd .gd-mbti strong{font-size:18px;font-weight:600;line-height:1.5;color:var(--gd-head)}
 .gd .gd-mbti span{font-size:15px;line-height:1.7;color:var(--gd-text)}
