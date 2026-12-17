@@ -1,0 +1,11 @@
+<div class="mp">
+<p class="mp-lab" id="mp-l1">手套：主導功能</p><div id="mp-dom" role="group" aria-labelledby="mp-l1"></div>
+<p class="mp-lab" id="mp-l2">寶石：輔助功能</p><div id="mp-gems" role="group" aria-labelledby="mp-l2"></div>
+<div class="mp-stage" id="mp-s4"><canvas id="mp-c4"></canvas></div>
+<div class="mp-row"><button type="button" class="mp-b mp-go" id="mp-fire">出手</button><button type="button" class="mp-b" id="mp-take">拆下寶石</button><button type="button" class="mp-b" id="mp-off">脫下手套</button></div>
+<p class="mp-say" id="mp-t4" aria-live="polite"></p>
+<div id="mp-res" aria-live="polite">
+{% for pair in site.data.type_pairs.pairs %}{% assign goal = site.data.type_pairs.goals | where: "fn", pair.dominant | first %}<section data-combo="{{ pair.code }}"><h3>{{ pair.code }}（{{ pair.four }}）</h3><dl><dt>{{ pair.dominant }} 定下目標</dt><dd>{{ goal.text }}</dd><dt>{{ pair.auxiliary }} {{ pair.role }}</dt><dd><b>{{ pair.lead }}。</b>{{ pair.text }}</dd></dl></section>
+{% endfor %}{% for goal in site.data.type_pairs.goals %}<section data-combo="{{ goal.fn }}" hidden><h3>{{ goal.fn }}　{{ goal.name }}主導</h3><dl><dt>{{ goal.fn }} 定下目標</dt><dd>{{ goal.text }}</dd><dt>還沒有輔助</dt><dd>目標仍然在，只是少了一顆寶石幫忙。</dd></dl></section>
+{% endfor %}</div>
+</div>

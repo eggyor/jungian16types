@@ -95,6 +95,8 @@
   <link rel="stylesheet" href="{{ '/assets/css/site-chrome.css' | relative_url }}">
 {% include site-theme-links.html %}
  {% include seo-canonical.html %}
+  {% if page.metaphor %}<link rel="stylesheet" href="{{ '/assets/css/metaphors.css?v=20261217' | relative_url }}">
+  <script src="{{ '/assets/js/metaphors.js?v=20261217' | relative_url }}" defer></script>{% endif %}
 </head>
 <body>
   {% include header.html %}

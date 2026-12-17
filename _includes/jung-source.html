@@ -1,0 +1,6 @@
+{%- comment -%} 折疊的榮格原文，直接取用站內文章，不用重複貼文字。
+urls：以逗號分隔的詞條網址，顯示每篇第一段。quote_from + quote_index：取某篇文章的第幾段引文（由 0 開始）。 {%- endcomment -%}
+<details class="mp-source"><summary>榮格原文怎麼說？</summary>
+{% if include.urls %}{% assign source_urls = include.urls | split: "," %}{% for source_url in source_urls %}{% assign source = site.posts | where: "url", source_url | first %}{% if source %}{% assign source_text = source.content | markdownify | split: "</p>" | first | strip_html | strip %}<h3>{{ source.title | remove: "榮格原文：" }}</h3><blockquote><p>{{ source_text }}</p></blockquote><p class="mp-more"><a href="{{ source_url | relative_url }}">閱讀詞條全文</a></p>{% endif %}{% endfor %}{% endif %}
+{% if include.quote_from %}{% assign source = site.posts | where: "url", include.quote_from | first %}{% if source %}{% assign quote_parts = source.content | markdownify | split: "<blockquote>" %}{% assign quote_at = include.quote_index | plus: 1 %}<h3>{{ include.quote_title }}</h3><blockquote><p>{{ quote_parts[quote_at] | split: "</blockquote>" | first | strip_html | strip }}</p></blockquote><p class="mp-more">引自<a href="{{ include.quote_from | relative_url }}">{{ source.title }}</a></p>{% endif %}{% endif %}
+</details>

@@ -1,0 +1,56 @@
+/* 簡單比喻系列的互動區。顏色沿用 site-theme.css，夜間模式在最後。 */
+.mp{--mp-head:#354f3d;--mp-gold:#7a5c1e;--mp-off:#6b7268;--mp-on:#354f3d;--mp-on-text:#fcfaf5;margin:16px 0}
+.mp *{box-sizing:border-box}
+.mp .mp-stage{position:relative;margin:0 0 14px;border-radius:6px;overflow:hidden;background:#22352a}
+.mp .mp-stage canvas{display:block;width:100%;height:100%}
+.mp .mp-say{min-height:3.4em;margin:0}
+.mp .mp-say b{color:var(--mp-head)}
+.mp .mp-row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px;align-items:center}
+.mp button.mp-b{min-height:46px;padding:8px 18px;border:1px solid var(--cj-gold);border-radius:4px;background:var(--cj-paper-light);color:var(--mp-head);font-family:inherit;font-size:16px;font-weight:600;line-height:1.3;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.mp button.mp-b:hover{background:var(--cj-green-soft)}
+.mp button.mp-go,.mp button.mp-go:hover,.mp button.mp-b[aria-pressed="true"],.mp button.mp-b[aria-pressed="true"]:hover{background:var(--mp-on);color:var(--mp-on-text)}
+.mp button:focus-visible{outline:3px solid var(--cj-gold)!important;outline-offset:3px}
+.mp #mp-s1{height:min(440px,104vw)}
+.mp #mp-lamp{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;padding:0;border:0;border-radius:50%;background:transparent;touch-action:none;cursor:grab}
+.mp #mp-lamp:active{cursor:grabbing}
+.mp #mp-ax{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 28px}
+.mp #mp-ax li{display:grid;grid-template-columns:5em minmax(0,1fr) 5em;align-items:center;gap:10px;margin:0;color:var(--mp-off)}
+.mp #mp-ax span:last-child{text-align:right}
+.mp #mp-ax i{height:2px;background:var(--cj-line)}
+.mp #mp-ax .on{font-weight:700;color:var(--mp-gold)}
+.mp #mp-s2{height:380px;cursor:pointer}
+.mp #mp-s2 canvas{touch-action:manipulation}
+.mp .mp-bar{flex:1 1 160px;height:12px;border-radius:6px;background:var(--cj-line);overflow:hidden}
+.mp .mp-bar i{display:block;width:0;height:100%;background:var(--cj-gold)}
+.mp #mp-s3{height:400px;background:#e9edda;cursor:crosshair}
+.mp #mp-s4{height:min(420px,96vw)}
+.mp #mp-s4 canvas,.mp #mp-s4 svg{position:absolute;inset:0;width:100%;height:100%}
+.mp .mp-lab{margin:12px 0 6px;font-weight:600;color:var(--mp-head)}
+.mp #mp-dom{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.mp #mp-dom button{padding:6px 2px;line-height:1.35}
+.mp #mp-dom small{display:block;font-size:13px;font-weight:400}
+.mp #mp-gems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.mp #mp-res section[hidden]{display:none}
+.mp #mp-res h3{margin:6px 0;font-size:23px;color:var(--mp-head)}
+.mp #mp-res dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 14px;margin:0}
+.mp #mp-res dt{font-weight:600;color:var(--mp-gold)}
+.mp #mp-res dd{margin:0}
+@media(max-width:760px){.mp #mp-dom{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){.mp #mp-res dl{grid-template-columns:minmax(0,1fr);gap:0}.mp #mp-res dd{margin-bottom:8px}}
+.mp-no{animation:mp-no .5s}
+@keyframes mp-no{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+@media(prefers-reduced-motion:reduce){.mp-no{animation:none}}
+
+/* 折疊的榮格原文 */
+.article-body .mp-source{margin:26px 0 8px;border-block:1px solid var(--cj-line)}
+.article-body .mp-source summary{display:flex;align-items:center;justify-content:space-between;min-height:52px;font-weight:600;color:var(--cj-green-deep);cursor:pointer;list-style:none}
+.article-body .mp-source summary::-webkit-details-marker{display:none}
+.article-body .mp-source summary::after{content:"+";font-size:22px;color:var(--cj-gold)}
+.article-body .mp-source[open] summary::after{content:"−"}
+.article-body .mp-source h3{margin:12px 0 0}
+.article-body .mp-source .mp-more{margin:0 0 18px;font-size:15px}
+
+html[data-theme="night"] .mp{--mp-head:#e7c96f;--mp-gold:#e2bd63;--mp-off:#8a97ab;--mp-on:#29466e;--mp-on-text:#f1d486}
+html[data-theme="night"] .mp #mp-s3{background:#16233a}
+html[data-theme="night"] .mp :is(#mp-res h3,.mp-lab){color:var(--mp-head)!important}
+html[data-theme="night"] .article-body .mp-source summary{color:#e7c96f}

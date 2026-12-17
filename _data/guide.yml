@@ -3,7 +3,7 @@
 # 網址會自動對照文章的 permalink：
 #   找到已發佈的文章 → 顯示連結、已讀圓圈和閱讀時間
 #   找不到          → 顯示「即將發佈」，不會變成壞連結
-# 所以三篇簡易比喻發佈時，只要文章 permalink 跟下面的 url 一樣，導覽頁就會自動開放。
+# 所以預告新文章時，先填好 url；文章以同一個 permalink 發佈後，導覽頁就會自動開放。
 
 stations:
   - name: 初衷
@@ -19,8 +19,8 @@ stations:
     goal: 先弄懂四個詞，之後每篇都會出現：主體、客體、意識、力比多。
     items:
       - { url: "/post-1464.html", title: "主體與客體是什麼？", note: "你在吃蛋糕：你是主體，蛋糕是客體" }
-      - { url: "/metaphor-consciousness-unconscious/", title: "簡易比喻：意識與無意識", note: "用一個比喻看懂心的兩面" }
-      - { url: "/metaphor-libido-functions/", title: "簡易比喻：力比多與功能", note: "心理能量怎樣流動，又怎樣變成功能" }
+      - { url: "/metaphor-consciousness-unconscious/", title: "簡單比喻：意識與無意識", note: "拖動一盞燈，看懂心的兩面" }
+      - { url: "/metaphor-libido-functions/", title: "簡單比喻：什麼是功能？", note: "看慾望怎樣走出一條路線" }
       - { url: "/post-1471.html", title: "外傾類型", note: "能量向外，注意力放在客體本身" }
       - { url: "/post-1487.html", title: "內傾類型", note: "能量向內，注意力放在客體留下的印象" }
     more:
@@ -42,7 +42,7 @@ stations:
     goal: 看得懂 Ti-Si-Ne-Fe 這種寫法，以及誰在意識、誰在無意識。
     items:
       - { url: "/post-1568.html", title: "意識與功能的分化過程", note: "四種功能按什麼次序發展出來" }
-      - { url: "/metaphor-auxiliary-function/", title: "簡易比喻：輔助功能", note: "第二功能怎樣幫主導功能做事" }
+      - { url: "/metaphor-auxiliary-function/", title: "簡單比喻：主導與輔助功能", note: "組合手套和寶石，看十六種效果" }
       - { url: "/post-3253.html", title: "功能對軸與弱勢功能", note: "先讀前兩節，各類型的表現之後再查" }
       - { url: "/post-1768.html", title: "類型功能疊對照表", note: "十六種類型的名稱與排列，當作查表用" }
     more:

@@ -644,6 +644,7 @@ function articleList(s){
     const a1=axisOf(s.domFn);if(a1)list.push(articleEntry(a1.id,1,`${s.domFn}–${s.inf} 主導／弱勢對軸`));
   }
   if(s.len>=3){
+    list.push({g:2,tag:`${s.code3} 的組合效果`,t:'簡單比喻：主導與輔助功能',p:`用手套和寶石的比喻，看看 ${s.domFn} 主導、${s.auxFn} 輔助會怎樣互相配合。`,href:"{{ '/metaphor-auxiliary-function/' | relative_url }}?type="+s.code3});
     list.push(articleEntry(3290,2,`${EL[s.att].zh}${EL[s.aux].zh}輔助功能 ${s.auxFn}`));
     list.push(articleEntry(3298,2,`${EL[EL[s.att].opp].zh}${EL[EL[s.aux].opp].zh}次弱勢功能 ${s.sec}`));
     const a2=axisOf(s.auxFn);if(a2)list.push(articleEntry(a2.id,2,`${s.auxFn}–${s.sec} 輔助／次弱勢對軸`));

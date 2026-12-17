@@ -1,0 +1,30 @@
+# 「簡單比喻：主導與輔助功能」互動區的全部文字。改這裡就好，不用動程式。
+# goals：主導功能定下的目標。pairs：輔助功能怎樣幫它（lead 是粗體的一句，text 是說明）。
+
+goals:
+  - { fn: "Te", name: "外傾邏輯", text: "建立人人都能檢驗和遵守的公共秩序。" }
+  - { fn: "Fe", name: "外傾情感", text: "建立能讓群體團結的倫理秩序。" }
+  - { fn: "Se", name: "外傾感覺", text: "體驗眼前最真實的現實。" }
+  - { fn: "Ne", name: "外傾直覺", text: "把事物的可能性推到最遠。" }
+  - { fn: "Ti", name: "內傾邏輯", text: "把心裡的先驗觀念，建構成一套自洽的邏輯。" }
+  - { fn: "Fi", name: "內傾情感", text: "守護心裡的情感意象，忠於對自己有意義的價值。" }
+  - { fn: "Si", name: "內傾感覺", text: "深入體會事物留在心裡的印象。" }
+  - { fn: "Ni", name: "內傾直覺", text: "追隨意象背後不斷變幻的向性。" }
+
+pairs:
+  - { code: "ETS", four: "ESTJ", dominant: "Te", auxiliary: "Se", role: "提供材料", lead: "以已經存在的事實為材料", text: "觀察現況、收集數據、參考行之有效的做法，再歸納成大家都能遵從的規則。" }
+  - { code: "ETN", four: "ENTJ", dominant: "Te", auxiliary: "Ne", role: "提供材料", lead: "以事物可能的發展為材料", text: "留意新技術和新趨勢，用它們挑戰過時的規則，讓公共秩序不斷更新。" }
+  - { code: "EFS", four: "ESFJ", dominant: "Fe", auxiliary: "Se", role: "提供材料", lead: "以實際存在的人和既有秩序為材料", text: "從現場氣氛、禮儀和習俗看出大家重視什麼，再活靈活現地表現出來。" }
+  - { code: "EFN", four: "ENFJ", dominant: "Fe", auxiliary: "Ne", role: "提供材料", lead: "以人和社會可以變成的樣子為材料", text: "看見群體還未實現的潛能，提出更完善的倫理願景，帶領大家往前走。" }
+  - { code: "ITS", four: "ISTJ", dominant: "Ti", auxiliary: "Si", role: "提供材料", lead: "透過經驗來建構觀念", text: "反覆對照沉澱在心裡的印象，把先驗觀念一步步落實成嚴謹、站得穩的定義。" }
+  - { code: "ITN", four: "INTJ", dominant: "Ti", auxiliary: "Ni", role: "提供材料", lead: "透過觀測向性來建構觀念", text: "追蹤意象往哪個方向變幻，捕捉其中的脈絡，把先驗觀念推展成一套抽象理論。" }
+  - { code: "IFS", four: "ISFJ", dominant: "Fi", auxiliary: "Si", role: "提供材料", lead: "透過經驗來守護美好的信念", text: "某個人、某件舊物留下的印象，讓他認出心裡珍視的情感意象，並細心守護。" }
+  - { code: "IFN", four: "INFJ", dominant: "Fi", auxiliary: "Ni", role: "提供材料", lead: "透過觀測向性來創造信仰", text: "從意象的變幻中領悟美善所指的方向，把心裡的情感意象化為自己忠於的信仰。" }
+  - { code: "EST", four: "ESTP", dominant: "Se", auxiliary: "Te", role: "劃出範疇", lead: "在邏輯的範疇裡探索現實", text: "拆解、操作、測試，弄清楚東西怎樣運作，有用的就馬上拿來用。" }
+  - { code: "ESF", four: "ESFP", dominant: "Se", auxiliary: "Fe", role: "劃出範疇", lead: "在情感的範疇裡探索現實", text: "投入人群和氣氛，享受當下的互動與共鳴；規範太多，反而掃興。" }
+  - { code: "ENT", four: "ENTP", dominant: "Ne", auxiliary: "Te", role: "劃出範疇", lead: "在理論的範疇裡探索可能", text: "從一個理論跳到另一個理論，不斷實驗和推翻，享受靈感多於得出定論。" }
+  - { code: "ENF", four: "ENFP", dominant: "Ne", auxiliary: "Fe", role: "劃出範疇", lead: "在人與價值的範疇裡探索可能", text: "追逐新的理念和風潮，發掘別人的潛能，到處尋找令人心動的意義。" }
+  - { code: "IST", four: "ISTP", dominant: "Si", auxiliary: "Ti", role: "賦予形式", lead: "用觀念形式來捕捉體感留下的意象", text: "把細膩的印象凝成結構和形制，像工匠一樣，按心中的樣子反覆打磨作品。" }
+  - { code: "ISF", four: "ISFP", dominant: "Si", auxiliary: "Fi", role: "負責詮釋", lead: "用情感詮釋自己的印象", text: "細味每個印象對自己的意義，再透過作品或生活細節表達出來。" }
+  - { code: "INT", four: "INTP", dominant: "Ni", auxiliary: "Ti", role: "賦予形式", lead: "用觀念形式來捕捉變幻的意象", text: "為流動的意象賦予觀念的輪廓，但輪廓只是暫時的，意象一變便重新描繪。" }
+  - { code: "INF", four: "INFP", dominant: "Ni", auxiliary: "Fi", role: "負責詮釋", lead: "用情感詮釋流動的意象", text: "從意象中感受美、哀愁與信念，像吟遊詩人一樣，讓意義隨意象流轉。" }
