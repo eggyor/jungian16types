@@ -23,7 +23,7 @@
 <script>(function(d,l){d.className+=' gd-js';d.setAttribute('data-gd-tab',l.hash==='#mbti'?'mbti':l.hash==='#quiz'||(!l.hash&&/[?&]type=/.test(l.search))?'quiz':'route')})(document.documentElement,location);</script>
 <link rel="stylesheet" href="{{ '/assets/css/site-chrome.css' | relative_url }}">
 {% include site-theme-links.html %}
-<link rel="stylesheet" href="{{ '/assets/css/guide.css?v=20261217c' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/guide.css?v=20261217d' | relative_url }}">
 <noscript><style>.gd .gd-path[hidden]{display:block}</style></noscript>
 {% include seo-canonical.html %}
 </head>
@@ -63,7 +63,7 @@
         {%- else -%}{%- assign article = site.posts | where: "url", item.url | first -%}{%- if article -%}{%- assign live = true -%}{%- assign minutes = article.content | strip_html | strip_newlines | remove: " " | size | divided_by: 400.0 | round | at_least: 1 -%}{%- endif -%}{%- endif -%}
         {% if live %}<div class="gd-row" data-reveal style="--i:{{ forloop.index0 }}">
           <button type="button" class="gd-check" data-read="{{ key | escape }}" aria-pressed="false" aria-label="標為已讀：{{ item.title | escape }}"><span><svg aria-hidden="true" viewBox="0 0 12 12"><path d="M2 6.5 5 9.5 10 3"/></svg></span></button>
-          <a href="{{ href }}"><span class="gd-row-t"><strong>{{ item.title }}</strong><span class="gd-d">{{ item.note }}</span></span><span class="gd-min"><span class="gd-d">約 </span>{{ minutes }} 分鐘</span></a>
+          <a href="{{ href }}"><span class="gd-row-t"><strong>{{ item.title }}{% include guide-badge.html url=item.url %}</strong><span class="gd-d">{{ item.note }}</span></span><span class="gd-min"><span class="gd-d">約 </span>{{ minutes }} 分鐘</span></a>
         </div>{% else %}<div class="gd-row gd-soon" data-reveal style="--i:{{ forloop.index0 }}">
           <span class="gd-check" aria-hidden="true"><span></span></span>
           <div><span class="gd-row-t"><strong>{{ item.title }}</strong><span class="gd-d">{{ item.note }}</span></span><span class="gd-min">即將發佈</span></div>
@@ -110,7 +110,7 @@
       <p>這裡的 INFP 跟你熟悉的 INFP 不是同一回事。先讀這四篇，再由<a href="#s2">第 2 站</a>接回主線。</p>
     </div>
     <div class="gd-mbti">
-      {% for item in guide.mbti %}<a href="{{ item.url | relative_url }}" data-reveal style="--i:{{ forloop.index0 }}"><strong>{{ item.title }}</strong><span class="gd-d">{{ item.note }}</span></a>{% endfor %}
+      {% for item in guide.mbti %}<a href="{{ item.url | relative_url }}" data-reveal style="--i:{{ forloop.index0 }}"><strong>{{ item.title }}{% include guide-badge.html url=item.url %}</strong><span class="gd-d">{{ item.note }}</span></a>{% endfor %}
     </div>
   </div>
 </section>
@@ -125,7 +125,7 @@
       <div class="gd-q" data-reveal style="--i:{{ forloop.index0 | modulo: 3 }}">
         <h3 class="gd-m"><button type="button" class="gd-fold" data-fold aria-controls="q{{ forloop.index }}-list" aria-expanded="false"><span class="gd-fold-t">{{ group.title }}</span><span class="gd-sign" aria-hidden="true"></span></button></h3>
         <h3 class="gd-d">{{ group.title }}</h3>
-        <ul class="gd-list" id="q{{ forloop.index }}-list">{% for item in group.items %}<li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>{% endfor %}</ul>
+        <ul class="gd-list" id="q{{ forloop.index }}-list">{% for item in group.items %}<li><a href="{{ item.url | relative_url }}">{{ item.title }}{% include guide-badge.html url=item.url %}</a></li>{% endfor %}</ul>
       </div>
       {% endfor %}
     </div>

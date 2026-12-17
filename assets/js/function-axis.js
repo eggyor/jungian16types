@@ -50,8 +50,8 @@ function make(key,conf){
   /* 按住畫面裡的東西可以拖動；切換兩端只用按鈕和上方的軸 */
   var P=null;
   function at(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left-A.ox)/A.k,(e.clientY-r.top-A.oy)/A.k]}
-  cv.addEventListener('touchstart',function(e){var q=at(e.touches[0]);if(!conf.sideways&&conf.hit(A,q[0],q[1]))e.preventDefault()},{passive:false});
-  cv.addEventListener('pointerdown',function(e){if(e.button)return;var q=at(e);P={x:q[0],y:q[1],lx:q[0],ly:q[1],hit:conf.hit(A,q[0],q[1]),on:false};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+  cv.addEventListener('touchstart',function(e){var q=at(e.touches[0]);if((conf.grip||conf.hit)(A,q[0],q[1]))e.preventDefault()},{passive:false});
+  cv.addEventListener('pointerdown',function(e){if(e.button)return;var q=at(e);P={x:q[0],y:q[1],lx:q[0],ly:q[1],hit:(e.pointerType==='touch'&&conf.grip||conf.hit)(A,q[0],q[1]),on:false};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
   cv.addEventListener('pointermove',function(e){var q=at(e);if(!P){cv.style.cursor=conf.over&&conf.over(A,q[0],q[1])?'pointer':conf.hit(A,q[0],q[1])?'grab':'default';return}
     if(!P.on&&P.hit&&Math.hypot(q[0]-P.x,q[1]-P.y)>7){P.on=true;cv.style.cursor='grabbing';conf.grab&&conf.grab(A,P.x,P.y)}
     if(P.on)conf.drag(A,q[0],q[1],q[0]-P.lx,q[1]-P.ly,P);P.lx=q[0];P.ly=q[1]});
@@ -114,60 +114,73 @@ make('sine',{ends:[['Si','觀點'],['Ne','可能']],start:1,alt:'一顆蛋：一
 
 /* ================= Ni－Se =================
    同一批立體碎片，由三個視角看過去，分別落在三個圖形的輪廓裡；其他角度只像雜訊。
-   水條由 Ni 到 Se：視角越接近，碎片越成形；拉回 Ni 之後，下一次換另一個圖形。 */
-var RAD=Math.PI/180,SPAN=50,FORMS=[
-  {n:'一朵海浪',a:30,body:'M90 330Q170 320 214 250Q262 150 362 138Q446 140 462 214Q430 180 390 196Q424 214 416 246Q384 222 352 240Q330 288 372 312Q430 334 510 330Z',l:[
+   在畫面上向上、向左、向右拖，各自轉到一個視角（view：yaw 左右轉、pitch 上下轉）。
+   水條和按鈕由 Ni 到 Se，拉回 Ni 之後，下一次換另一個圖形。 */
+var RAD=Math.PI/180,SPAN=50,MY=230,FORMS=[
+  {n:'一朵海浪',yaw:0,pitch:-52,dir:[0,-1],body:'M90 330Q170 320 214 250Q262 150 362 138Q446 140 462 214Q430 180 390 196Q424 214 416 246Q384 222 352 240Q330 288 372 312Q430 334 510 330Z',l:[
     ['M90 330Q170 320 214 250Q262 150 362 138Q446 140 462 214Q430 180 390 196Q424 214 416 246Q384 222 352 240Q330 288 372 312Q430 334 510 330Z',['#8fd3cf','#2f7f8c']],
     ['M140 326Q216 306 252 236Q286 176 350 164M196 326Q262 304 290 244Q312 204 354 196M262 324Q306 306 318 268',0,'#d8f2ec',3],
     ['M318 148Q330 126 352 136Q366 116 388 130Q410 118 424 140Q448 136 454 160Q478 168 472 196Q480 214 462 222Q452 196 424 186Q392 176 384 192Q352 160 318 148Z','#f6f3e6','#cfe3dc',2],
     ['M404 236A7 7 0 1 0 418 236A7 7 0 1 0 404 236ZM482 232A5 5 0 1 0 492 232A5 5 0 1 0 482 232ZM442 246A4 4 0 1 0 450 246A4 4 0 1 0 442 246Z','#f6f3e6']]},
-  {n:'一個水壺',a:90,body:'M214 196Q300 156 386 196Q418 254 370 308H230Q182 254 214 196ZM236 184Q250 160 284 156Q286 128 300 128Q314 128 316 156Q350 160 364 184ZM210 250Q176 240 162 190L134 196Q148 276 214 288ZM380 198Q456 184 452 248Q442 298 374 294L380 274Q426 276 432 246Q434 208 384 218Z',l:[
+  {n:'一個水壺',yaw:-52,pitch:0,dir:[-1,0],body:'M214 196Q300 156 386 196Q418 254 370 308H230Q182 254 214 196ZM236 184Q250 160 284 156Q286 128 300 128Q314 128 316 156Q350 160 364 184ZM210 250Q176 240 162 190L134 196Q148 276 214 288ZM380 198Q456 184 452 248Q442 298 374 294L380 274Q426 276 432 246Q434 208 384 218Z',l:[
     ['M382 206Q452 192 444 248Q436 290 378 286',0,'#4b2417',19],['M382 206Q452 192 444 248Q436 290 378 286',0,'#a9583a',12],
     ['M210 250Q176 240 162 190L138 196Q150 272 212 284Z','#a9583a','#4b2417',3],
     ['M214 196Q300 156 386 196Q418 254 370 308H230Q182 254 214 196Z',['#c87450','#7d3a24'],'#4b2417',3],
     ['M236 184Q300 128 364 184Q300 204 236 184Z','#b9643f','#4b2417',3],['M286 146A14 12 0 1 0 314 146A14 12 0 1 0 286 146Z','#c87450','#4b2417',3],
     ['M232 220Q222 254 244 288',0,'#e8a583',7],['M228 310H372',0,'#4b2417',6]]},
-  {n:'一條河流',a:150,body:'M292 112Q236 136 300 160Q386 188 296 222Q168 264 226 318Q246 338 226 366H420Q446 318 366 290Q316 262 396 226Q480 180 366 146Q318 130 330 112Z',l:[
+  {n:'一條河流',yaw:52,pitch:0,dir:[1,0],body:'M292 112Q236 136 300 160Q386 188 296 222Q168 264 226 318Q246 338 226 366H420Q446 318 366 290Q316 262 396 226Q480 180 366 146Q318 130 330 112Z',l:[
     ['M84 190Q150 92 232 128Q266 96 306 112H326Q392 78 440 122Q520 120 530 210Q540 366 420 366H226Q70 366 84 190Z',['#5b7d5a','#2f4a38']],
     ['M96 150Q160 92 232 128Q200 136 186 164M440 122Q404 130 392 152',0,'#8fb08a',3],
     ['M292 112Q236 136 300 160Q386 188 296 222Q168 264 226 318Q246 338 226 366H420Q446 318 366 290Q316 262 396 226Q480 180 366 146Q318 130 330 112Z',['#bfe6e2','#3b8fa0'],'#d9c58d',6],
     ['M300 130Q280 142 330 156M350 176Q404 194 340 220M280 250Q234 276 276 304M318 296Q366 318 344 350M262 330Q276 344 268 360',0,'#f0fbf8',3.5],
     ['M150 250L170 206L190 250ZM160 284L184 232L208 284ZM452 270L474 222L496 270ZM430 214L444 184L458 214Z','#24402f']]}];
+/* 把立體的點投影到某個視角，回傳畫面上的 x、y 和深度 */
+function look(p,ya,pi){var c=Math.cos(ya*RAD),s=Math.sin(ya*RAD),C2=Math.cos(pi*RAD),S2=Math.sin(pi*RAD),x=p.x*c+p.z*s,z=-p.x*s+p.z*c;return[x,p.y*C2+z*S2,-p.y*S2+z*C2]}
+function unlook(x,y,d,ya,pi){var C2=Math.cos(pi*RAD),S2=Math.sin(pi*RAD),Y=y*C2-d*S2,z=y*S2+d*C2,c=Math.cos(ya*RAD),s=Math.sin(ya*RAD);return{x:x*c-z*s,y:Y,z:x*s+z*c}}
 FORMS.forEach(function(f){f.b=new Path2D(f.body);f.l.forEach(function(a){a.p=new Path2D(a[0])})});
-make('nise',{ends:[['Ni','意味'],['Se','存在']],start:0,sideways:true,pair:['讓它散開','轉到看得懂的角度'],alt:'一片浮動的碎片，在三個視角分別拼出海浪、水壺和河流',
+make('nise',{ends:[['Ni','意味'],['Se','存在']],start:0,pair:['讓它散開','轉到看得懂的角度'],alt:'一片浮動的碎片，在三個視角分別拼出海浪、水壺和河流',
   zone:function(A){var q=A.S.al||0;return q>.96?1:q>.25?.5:0},
-  say:function(z,A){var f=FORMS[A.S.k||0];return z===1?'<b>由這個角度看，碎片成了'+f.n+'。</b>在 Se 眼中，它的形狀、顏色、光澤，全都實實在在擺在眼前。':z===.5?'<b>好像有什麼正在浮現……</b>再轉一點看看。碎片還是剛才那些碎片，只是彼此的關係改變了。':'<b>眼前只有浮動的碎片。</b>單看哪一片都沒有意思。Ni 留意的是它們怎樣互相牽動，正在湊向什麼意象。'},
+  say:function(z,A){var f=FORMS[A.S.k||0];return z===1?'<b>由這個角度看，碎片成了'+f.n+'。</b>在 Se 眼中，它的形狀、顏色、光澤，全都實實在在擺在眼前。':z===.5?'<b>好像有什麼正在浮現……</b>再拖一點看看。碎片還是剛才那些碎片，只是彼此的關係改變了。':'<b>眼前只有浮動的碎片。</b>單看哪一片都沒有意思。Ni 留意的是它們怎樣互相牽動，正在湊向什麼意象。'},
   init:function(A){
     var S=A.S,M=FORMS.map(function(f){var c=document.createElement('canvas');c.width=W;c.height=H;var g=c.getContext('2d',{willReadFrequently:true});g.fill(f.b);return g.getImageData(0,0,W,H).data});
-    function inside(k,x,y){x=Math.round(x+300);y=Math.round(y);return x>=0&&x<W&&y>=0&&y<H&&M[k][(y*W+x)*4+3]>120}
-    S.p=[];S.al=0;S.k=0;S.sol=0;S.th=FORMS[0].a-SPAN;
-    FORMS.forEach(function(f,k){for(var n=0;n<560;){var x=Math.random()*W-300,y=Math.random()*H;if(!inside(k,x,y))continue;n++;
-      var c=Math.cos(f.a*RAD),s=Math.sin(f.a*RAD),best=null,bs=-1;
-      for(var i=0;i<60;i++){var d=(Math.random()-.5)*480,X=x*c-d*s,Z=x*s+d*c,m=FORMS.map(function(h,j){return j===k||inside(j,X*Math.cos(h.a*RAD)+Z*Math.sin(h.a*RAD),y)}),sc=m.filter(Boolean).length+Math.random()*.5;if(sc>bs){bs=sc;best={x:X,y:y,z:Z,m:m}}}
+    function inside(k,x,y){x=Math.round(x+300);y=Math.round(y+MY);return x>=0&&x<W&&y>=0&&y<H&&M[k][(y*W+x)*4+3]>120}
+    S.p=[];S.al=0;S.k=0;S.sol=0;S.ya=S.pi=0;S.free=false;
+    FORMS.forEach(function(f,k){for(var n=0;n<560;){var x=Math.random()*W-300,y=Math.random()*H-MY;if(!inside(k,x,y))continue;n++;
+      var best=null,bs=-1;
+      for(var i=0;i<70;i++){var p=unlook(x,y,(Math.random()-.5)*460,f.yaw,f.pitch),m=FORMS.map(function(h,j){if(j===k)return true;var q=look(p,h.yaw,h.pitch);return inside(j,q[0],q[1])}),sc=m.filter(Boolean).length+Math.random()*.5;if(sc>bs){bs=sc;p.m=m;best=p}}
       S.p.push(best)}});
-    for(var n=0;n<380;n++)S.p.push({x:(Math.random()-.5)*900,y:Math.random()*(H+40)-20,z:(Math.random()-.5)*900,m:[false,false,false]});
+    for(var n=0;n<380;n++)S.p.push({x:(Math.random()-.5)*900,y:(Math.random()-.5)*(H+60),z:(Math.random()-.5)*900,m:[false,false,false]});
     S.p.forEach(function(p,i){p.r=Math.random()*6.28;p.u=(Math.random()-.5)*2;p.v=(Math.random()-.5)*2;p.w=(Math.random()-.5)*1.6;p.s=3.4+Math.random()*4.6;p.q=.4+Math.random()*.8;p.f=Math.random()*6.28;p.e=Math.random()*6.28;p.c=[C.mint,C.cream,'#5fa5a6',C.mint,C.gold,'#8fc4c0'][i%6]});
   },
   to:function(A,z){var S=A.S;S.again=!!z&&S.seen;A.go(z&&!S.again?1:0)},
   snap:function(A){if(A.goal>.93)A.go(1);else if(A.goal<.06)A.go(0)},
   hit:function(){return true},
-  drag:function(A,x,y,dx){A.S.again=false;A.go(clamp(A.goal+dx/420,0,1))},
-  drop:function(A){this.snap(A)},
+  grip:function(A,x,y){return Math.hypot(x-300,y-MY)<165},
+  grab:function(A){var S=A.S;S.again=false;S.free=true;S.gx=S.gy=0;S.way=-1},
+  /* 先認出拖動的方向，再讓那個方向的圖形成形；手上已有別的圖形就先散開它 */
+  drag:function(A,x,y,dx,dy){var S=A.S;S.gx+=dx;S.gy+=dy;
+    if(S.way<0||Math.hypot(S.gx,S.gy)>26){var b=-1,bd=.62,m=Math.hypot(S.gx,S.gy);if(m<9)return;FORMS.forEach(function(f,i){var c=(S.gx*f.dir[0]+S.gy*f.dir[1])/m;if(c>bd){bd=c;b=i}});S.way=b<0?3:b;S.gx*=.3;S.gy*=.3}
+    var v=A.goal,w=S.way;
+    if(w<3&&w!==S.k&&v<=.02){S.k=w;S.seen=false;v=0}
+    if(w===S.k){var f=FORMS[w];v+=(dx*f.dir[0]+dy*f.dir[1])/185}else v-=Math.hypot(dx,dy)/(w===3?170:85);
+    A.go(clamp(v,0,1))},
+  drop:function(A){A.S.free=false;A.go(A.goal>.5?1:0)},
   draw:function(g,A){
     var S=A.S,t=A.t,dt=A.dt;
     if(A.v>.9)S.seen=true;
-    if(S.seen&&A.goal<.1&&A.v<.06){S.seen=false;S.k=(S.k+1)%3;A.show();if(S.again){S.again=false;A.go(1)}}
-    var k=S.k,aim=FORMS[k].a-SPAN*(1-A.v);S.th+=(aim-S.th)*(1-Math.exp(-dt*7));
-    var b=SPAN*(1-A.v)+Math.abs(aim-S.th),c=Math.cos(S.th*RAD),s=Math.sin(S.th*RAD),al=1-smooth(1.5,44,b),old=S.zone;S.al=al;S.zone=al>.96?1:al>.25?.5:0;if(S.zone!==old){A.note=null;A.show()}
+    if(S.seen&&!S.free&&A.goal<.1&&A.v<.06){S.seen=false;S.k=(S.k+1)%3;A.show();if(S.again){S.again=false;A.go(1)}}
+    var k=S.k,f=FORMS[k],ez=1-Math.exp(-dt*7),ay=f.yaw*A.v,ap=f.pitch*A.v;S.ya+=(ay-S.ya)*ez;S.pi+=(ap-S.pi)*ez;
+    var b=SPAN*(1-A.v)+Math.abs(ay-S.ya)+Math.abs(ap-S.pi),al=1-smooth(1.5,44,b),old=S.zone;S.al=al;S.zone=al>.96?1:al>.25?.5:0;if(S.zone!==old){A.note=null;A.show()}
     S.sol+=((S.hold>1.1?1:0)-S.sol)*(1-Math.exp(-dt*(al>.985?1.7:9)));S.hold=al>.985?(S.hold||0)+dt:0;
     var bg=g.createLinearGradient(0,A.T,0,A.B);bg.addColorStop(0,'#14303a');bg.addColorStop(1,'#1c2c23');g.fillStyle=bg;g.fillRect(A.L,A.T,A.R-A.L,A.B-A.T);
     var amp=1-al,sol=smooth(.12,.9,S.sol),n=S.p.length;
-    for(var i=0;i<n;i++){var p=S.p[i],x=p.x*c+p.z*s,z=-p.x*s+p.z*c,bk=i>=n-380,am=bk?1:amp;
-      x+=am*(p.u*(bk?0:190)+Math.sin(t*.42*p.q+p.f)*52+Math.sin(t*.23+p.y*.02)*20);var y=p.y+am*(p.v*(bk?0:120)+Math.cos(t*.36*p.q+p.e)*40+Math.cos(t*.2+x*.012)*14);
+    for(var i=0;i<n;i++){var p=S.p[i],q3=look(p,S.ya,S.pi),x=q3[0],z=q3[2],bk=i>=n-380,am=bk?1:amp;
+      x+=am*(p.u*(bk?0:190)+Math.sin(t*.42*p.q+p.f)*52+Math.sin(t*.23+p.y*.02)*20);var y=q3[1]+MY+am*(p.v*(bk?0:120)+Math.cos(t*.36*p.q+p.e)*40+Math.cos(t*.2+x*.012)*14);
       var dp=clamp(.62+z/900,.3,1),show=p.m[k]?1:1-al*.93,a=dp*show*(1-sol*(p.m[k]?1:.4));if(a<.02)continue;
       var r=p.s*(.75+dp*.55),q=p.r+t*p.w*(.15+am);
       g.globalAlpha=a;g.fillStyle=p.c;g.beginPath();g.moveTo(300+x+Math.cos(q)*r,y+Math.sin(q)*r);g.lineTo(300+x+Math.cos(q+2.3)*r*.8,y+Math.sin(q+2.3)*r*.8);g.lineTo(300+x+Math.cos(q+3.9)*r,y+Math.sin(q+3.9)*r);g.fill()}
     if(sol>.01){g.lineJoin=g.lineCap='round';g.globalAlpha=sol;FORMS[k].l.forEach(function(a){if(a[1]){if(Array.isArray(a[1])){var gr=g.createLinearGradient(0,110,0,350);gr.addColorStop(0,a[1][0]);gr.addColorStop(1,a[1][1]);g.fillStyle=gr}else g.fillStyle=a[1];g.fill(a.p)}if(a[2]){g.strokeStyle=a[2];g.lineWidth=a[3];g.stroke(a.p)}})}
+    var hi=(1-smooth(0,.3,A.v))*(S.free?.35:1);if(hi>.01)FORMS.forEach(function(f,i){var bob=Math.sin(t*2.4-i*.7)*6,cx=300+f.dir[0]*(232+bob),cy=MY+f.dir[1]*(176+bob),px=-f.dir[1],py=f.dir[0];g.globalAlpha=hi*.92;g.fillStyle='#16262b';g.strokeStyle=C.gold;g.lineWidth=2.5;g.beginPath();g.arc(cx,cy,27,0,7);g.fill();g.stroke();line(g,[[cx-f.dir[0]*6+px*10,cy-f.dir[1]*6+py*10],[cx+f.dir[0]*7,cy+f.dir[1]*7],[cx-f.dir[0]*6-px*10,cy-f.dir[1]*6-py*10]],C.gold,4,hi)});
     g.globalAlpha=1;
   }});
 
