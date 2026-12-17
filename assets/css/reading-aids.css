@@ -7,6 +7,7 @@
 .toc summary span{font-size:14px;font-weight:400;color:var(--cj-muted)}
 .toc ol{list-style:none;margin:0;padding:0 18px 12px;columns:2 280px;column-gap:32px}
 .toc li{break-inside:avoid}
+.toc li:not(.sub):has(+ .sub){break-after:avoid}
 .toc li.sub{padding-left:1.2em}
 .toc li a{display:block;padding:5px 0;font-size:15.5px;line-height:1.5;color:var(--cj-ink);text-decoration:none}
 .toc li.sub a{color:var(--cj-muted);font-size:15px}
