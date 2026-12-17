@@ -23,9 +23,14 @@ jobs:
         with:
           python-version: "3.x"
       - name: Update Instagram posts
+        id: instagram
+        continue-on-error: true # Instagram 出錯時，網站照常發佈
         env:
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
         run: python scripts/update_instagram.py
+      - name: Note an Instagram problem
+        if: steps.instagram.outcome == 'failure'
+        run: echo "::warning title=Instagram 沒有更新::網站已照常發佈，首頁暫時不顯示貼文。憑證可能已失效，請看 docs/Instagram自動更新設定.md。"
       - name: Find similar articles from their text
         run: python scripts/build_related.py
       - name: Prepare GitHub Pages

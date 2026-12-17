@@ -1,0 +1,23 @@
+name: Refresh Instagram token
+# 每週把 Instagram 憑證延長 60 天。失敗只會通知，不影響網站發佈。
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 3 * * 1' # 每週一 UTC 03:23（香港時間 11:23）
+permissions:
+  contents: read
+concurrency:
+  group: refresh-instagram-token
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Get the website files
+        uses: actions/checkout@v4
+      - name: Refresh and save the token
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ secrets.SECRETS_UPDATE_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: python3 scripts/refresh_instagram_token.py
