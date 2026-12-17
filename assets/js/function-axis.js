@@ -1,4 +1,4 @@
-/* 四個功能對軸的互動圖：sine、nise、tife、fite。由 _includes/function-axis.html 放進文章。
+/* 文章裡的互動圖：sine、nise、tife、fite、ratio、mbti、split。由 _includes/function-axis.html 放進文章。
    說明文字在各段的 say、grab、drag；六個價值在 VAL（第 1 與第 4、2 與 5、3 與 6 個互相對立）。
    nise 的三個圖形在 FORMS：body 是碎片拼出的輪廓，a 是視角，l 是實體的圖層。 */
 (function(){
@@ -32,11 +32,11 @@ function make(key,conf){
   var box=document.querySelector('[data-ax="'+key+'"]');if(!box)return;
   box.innerHTML='<div class="ax-bar"><button type="button" class="ax-end" data-to="0"><b>'+conf.ends[0][0]+'</b>'+conf.ends[0][1]+'</button><input type="range" min="0" max="100" value="'+(conf.start*100)+'" aria-label="'+conf.ends[0].join(' ')+' 到 '+conf.ends[1].join(' ')+'"><button type="button" class="ax-end" data-to="1"><b>'+conf.ends[1][0]+'</b>'+conf.ends[1][1]+'</button></div><canvas role="img" aria-label="'+conf.alt+'"></canvas><div class="ax-btns"></div><p class="ax-say" aria-live="polite"></p>';
   var range=box.querySelector('input'),cv=box.querySelector('canvas'),say=box.querySelector('.ax-say'),ends=box.querySelectorAll('.ax-end'),g=cv.getContext('2d');
-  var A={v:conf.start,goal:conf.start,t:0,S:{},w:0,h:0,k:1,ox:0,oy:0,note:null},bt=[];
+  var A={v:conf.start,goal:conf.start,t:0,S:{},w:0,h:0,k:1,ox:0,oy:0,note:null},bt=[],ex=[];
   A.say=function(s){A.note=s;show()};
   A.go=function(v){A.goal=v;range.value=v*100;A.note=null;show()};
   var last='';
-  function show(){var z=conf.zone?conf.zone(A):A.goal<.3?0:A.goal>.7?1:.5;ends[0].classList.toggle('on',z===0);ends[1].classList.toggle('on',z===1);bt.forEach(function(b,i){b.setAttribute('aria-pressed',String(z===i))});var s=A.note||conf.say(z,A);if(s!==last){last=s;say.innerHTML=s}}
+  function show(){var z=conf.zone?conf.zone(A):A.goal<.3?0:A.goal>.7?1:.5;ends[0].classList.toggle('on',z===0);ends[1].classList.toggle('on',z===1);bt.forEach(function(b,i){b.setAttribute('aria-pressed',String(z===i))});ex.forEach(function(q){if(q[2])q[3].hidden=!q[2](A,z);if(q[4])q[3].setAttribute('aria-pressed',String(!!q[4](A,z)))});var s=A.note||conf.say(z,A);if(s!==last){last=s;say.innerHTML=s}}
   A.show=show;
   function to(z){if(conf.to)conf.to(A,z);else A.go(z)}
   range.addEventListener('input',function(){A.goal=range.value/100;A.note=null;show()});
@@ -45,7 +45,8 @@ function make(key,conf){
   ends.forEach(function(b){b.addEventListener('click',function(){to(+b.dataset.to)})});
   function button(label,fn){var e=document.createElement('button');e.type='button';e.className='ax-b';e.textContent=label;e.addEventListener('click',fn);box.querySelector('.ax-btns').appendChild(e);return e}
   conf.pair.forEach(function(n,i){bt.push(button(n,function(){to(i)}))});
-  (conf.extra||[]).forEach(function(b){button(b[0],function(){b[1](A)})});
+  (conf.extra||[]).forEach(function(b){var e=button(b[0],function(){b[1](A)});if(b[2])e.className+=' ax-sub';ex.push([b[0],b[1],b[2],e,b[3]])});
+  if(conf.nobar)box.querySelector('.ax-bar').style.display='none';
   /* 按住畫面裡的東西可以拖動；切換兩端只用按鈕和上方的軸 */
   var P=null;
   function at(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left-A.ox)/A.k,(e.clientY-r.top-A.oy)/A.k]}
@@ -59,7 +60,7 @@ function make(key,conf){
   cv.addEventListener('pointercancel',function(){if(P&&P.on&&conf.drop)conf.drop(A);P=null});
   function size(){var r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);A.w=r.width;A.h=r.height;cv.width=r.width*d;cv.height=r.height*d;A.d=d;A.k=Math.min(r.width/W,r.height/H);A.ox=(r.width-W*A.k)/2;A.oy=(r.height-H*A.k)/2}
   size();A.L0=-A.ox/A.k;A.T0=-A.oy/A.k;new ResizeObserver(size).observe(cv);
-  conf.init&&conf.init(A);show();
+  conf.init&&conf.init(A);conf.setup&&conf.setup(A,box,button);show();
   var on=false,prev=0;
   new IntersectionObserver(function(e){var was=on;on=e[0].isIntersecting;if(on&&!was){prev=performance.now();requestAnimationFrame(frame)}}).observe(cv);
   function frame(now){
@@ -70,6 +71,7 @@ function make(key,conf){
     g.clearRect(A.L,A.T,A.R-A.L,A.B-A.T);conf.draw(g,A);requestAnimationFrame(frame);
   }
 }
+
 
 /* ================= Si－Ne ================= */
 var POSS=['荷包蛋','小雞','恐龍','蛋糕','星球','彩蛋','不倒翁','龍'],LIFE=['蛋','小雞','母雞'];
@@ -272,4 +274,144 @@ function pickVal(A,x,y){var h=-1,b=46;(A.S.at||[]).forEach(function(p,i){var d=M
 function near(S){return((Math.round((S.rot-Math.PI/2)/SIX)%6)+6)%6}
 function choose(A,i){var S=A.S,w=Math.PI/2+i*SIX,d=w-S.rot;S.top=i;S.goal=S.rot+Math.atan2(Math.sin(d),Math.cos(d))}
 function turn(A,n){var S=A.S;if(S.try>0)return;S.top=((S.top-n)%6+6)%6;S.goal-=n*SIX;A.note=null;A.show()}
+/* 顏色只代表態度：藍是內傾，橙是外傾。c 是經典榮格的次序，m 是 MBTI 的次序 */
+var TYPES={},OPP={T:'F',F:'T',S:'N',N:'S'},ZH={T:'邏輯',F:'情感',S:'感覺',N:'直覺'},AT={I:[111,160,224],E:[232,164,84]},ATN={I:'內傾',E:'外傾'},POSN=['主導','輔助','次弱勢','弱勢'];
+'ESTJ ESFJ ENTJ ENFJ ESTP ESFP ENTP ENFP ISTJ ISFJ INTJ INFJ ISTP ISFP INTP INFP'.split(' ').forEach(function(t){
+  var a=t[0],b=other(a),p=t[1],j=t[2],jd=t[3]==='J',d=jd?j:p,x=jd?p:j,md=a==='E'?d:x,mx=a==='E'?x:d;
+  TYPES[t]={c:[[d,a],[x,a],[OPP[x],b],[OPP[d],b]],m:[[md,a],[mx,b],[OPP[mx],a],[OPP[md],b]]};
+});
+function other(a){return a==='E'?'I':'E'}
+function nm(f){return f[0]+f[1].toLowerCase()}
+function stack(q){return q.map(nm).join('-')}
+function rgb(c,al){return'rgba('+c.map(Math.round).join(',')+','+(al==null?1:al)+')'}
+function mc(a,b,t){return[mix(a[0],b[0],t),mix(a[1],b[1],t),mix(a[2],b[2],t)]}
+function typeGrid(A,box,pick){var d=document.createElement('div');d.className='ax-types';d.setAttribute('role','group');d.setAttribute('aria-label','選擇類型');
+  Object.keys(TYPES).forEach(function(t){var b=document.createElement('button');b.type='button';b.className='ax-b';b.textContent=t;b.setAttribute('aria-pressed',String(t===A.S.type));b.addEventListener('click',function(){A.S.type=t;[].forEach.call(d.children,function(e){e.setAttribute('aria-pressed',String(e===b))});pick(t)});d.appendChild(b)});
+  box.insertBefore(d,box.querySelector('canvas'));}
+function orb(g,x,y,r,c,al){if(al<.01)return;g.globalAlpha=al;var q=g.createRadialGradient(x-r*.35,y-r*.4,1,x,y,r*1.15);q.addColorStop(0,rgb(mc(c,[255,255,255],.8)));q.addColorStop(.45,rgb(c));q.addColorStop(1,rgb(mc(c,[20,24,32],.5)));g.fillStyle=q;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.strokeStyle='rgba(255,250,235,.55)';g.lineWidth=1.5;g.stroke();g.globalAlpha=1}
+
+/* ================= 理性與非理性 ================= */
+var BAND=30;
+make('ratio',{ends:[['非理性','感知'],['理性','歸納']],start:0,alt:'一堆有明顯走向的經驗：非理性保留每一個，理性用一條線穿過大部分，總有幾個留在外面',pair:['原樣接收','用線歸納'],
+  extra:[['替我調到最準',function(A){A.S.used=true;best(A.S);A.note=null;A.show()},function(A,z){return z===1}]],
+  say:function(z,A){var S=A.S,n=S.n,o=S.p.length-n;
+    if(z===0)return'<b>每一個都是獨特的經驗，原樣保留。</b>有些聚在一起，有些遠遠落在一旁，非理性全部接收，不問它們合不合規律。';
+    if(z===.5)return'同一堆經驗，可以原樣接收，也可以歸納成秩序。';
+    if(!S.used)return'<b>上下拖動線兩端的圓點，調整角度。</b>試試用這條線把所有經驗都串起來。';
+    if(n<S.main*.7)return'<b>這條線穿過了 '+n+' 個。</b>這些經驗好像有更明顯的走向，再調一下兩端的圓點。';
+    return'<b>一條線穿過了 '+n+' 個，看起來就是規律。</b>可是外面還剩下 '+o+' 個。再怎樣調整，總有幾個穿不過去，理性便把它們當成偶然排除。'},
+  init:function(A){var S=A.S,i,k=0;S.n=0;S.used=false;S.p=[];S.main=27;
+    function add(x,y,out){S.p.push({x:x,y:y,cx:x,cy:y,out:out,k:k++%6,r:9+Math.random()*5,a:Math.random()*6.28,h:(k*137)%360,f:Math.random()*6.28,g:0})}
+    for(i=0;i<S.main;i++){var u=(i+.5)/S.main,x=56+u*488,y=350-u*262,d=(i%2?1:-1)*(5+Math.random()*19);add(x+d*.47+(Math.random()-.5)*8,y+d*.88,false)}
+    [[120,120],[214,92],[300,64],[86,214],[262,352],[372,322],[452,372],[520,268],[444,236]].forEach(function(q){add(q[0]+(Math.random()-.5)*22,q[1]+(Math.random()-.5)*22,true)});S.line=[[34,150],[566,270]];count(S)},
+  hit:function(A,x,y){return A.goal>.5&&grip(A.S,x,y)>=0},
+  grab:function(A,x,y){A.S.g=grip(A.S,x,y)},
+  drag:function(A,x,y,dx,dy){var S=A.S,l=S.line;if(S.g<2)l[S.g][1]=clamp(y,24,416);else{var d=clamp(dy,24-Math.min(l[0][1],l[1][1]),416-Math.max(l[0][1],l[1][1]));l[0][1]+=d;l[1][1]+=d}S.used=true;count(S);A.note=null;A.show()},
+  drop:function(A){A.S.g=-1},
+  draw:function(g,A){var S=A.S,v=A.v,t=A.t,e=smooth(.1,.9,v),L=S.line,i;
+    g.fillStyle='#1d2a30';g.fillRect(A.L,A.T,A.R-A.L,A.B-A.T);
+    line(g,[[26,18],[26,418],[580,418]],C.cream,2,e*.45);for(i=1;i<10;i++){line(g,[[26+i*54,418],[26+i*54,410]],C.cream,2,e*.45);line(g,[[26,418-i*40],[34,418-i*40]],C.cream,2,e*.45)}
+    if(L){var dx=L[1][0]-L[0][0],dy=L[1][1]-L[0][1],m=Math.hypot(dx,dy),a=[L[0][0]-dx/m*1200,L[0][1]-dy/m*1200],b=[L[0][0]+dx/m*1200,L[0][1]+dy/m*1200];g.save();g.beginPath();g.rect(A.L,A.T,A.R-A.L,A.B-A.T);g.clip();line(g,[a,b],C.gold,BAND*2,e*.13);line(g,[a,b],C.gold,4,e);g.restore()}
+    S.shown=L;
+    S.p.forEach(function(p){var inn=L&&p.in,z=1-Math.exp(-A.dt*6),tx=p.x+Math.sin(t*.6+p.f)*4*(1-e),ty=p.y+Math.cos(t*.5+p.f*2)*4*(1-e);
+      if(inn){tx=mix(tx,p.lx,e);ty=mix(ty,p.ly,e)}p.cx+=(tx-p.cx)*z;p.cy+=(ty-p.cy)*z;p.g+=((inn?1:0)-p.g)*z;
+      var uni=p.g*e,out=L?(1-p.g)*e:0;
+      if(uni<.98){g.save();g.translate(p.cx,p.cy);g.rotate(p.a+t*.15*(1-e));g.globalAlpha=(1-uni)*(.85+.15*Math.sin(t*1.7+p.f));g.fillStyle='hsl('+p.h+','+Math.round(mix(64,5,out))+'%,'+Math.round(mix(68,42,out))+'%)';g.strokeStyle='hsl('+p.h+','+Math.round(mix(75,10,out))+'%,'+Math.round(mix(86,72,out))+'%)';g.lineWidth=2;if(out>.5)g.setLineDash([3,4]);shape(g,p.k,p.r);g.restore();g.setLineDash([])}
+      if(uni>.02){g.globalAlpha=uni;g.fillStyle='#f6e3b4';g.beginPath();g.arc(p.cx,p.cy,7.5,0,7);g.fill()}g.globalAlpha=1});
+    L.forEach(function(q,i){var bob=S.used?0:Math.sin(t*3.2+i*Math.PI)*5,y=q[1]+bob,on=S.g===i;
+      if(!S.used){g.globalAlpha=e*(.35+.25*Math.sin(t*3.2));g.fillStyle=C.gold;g.beginPath();g.arc(q[0],y,31,0,7);g.fill()}
+      g.globalAlpha=e;g.fillStyle='#fff6dc';g.strokeStyle=C.gold;g.lineWidth=4;g.beginPath();g.arc(q[0],y,on?20:17,0,7);g.fill();g.stroke();
+      line(g,[[q[0]-5,y-4],[q[0],y-9],[q[0]+5,y-4]],'#7a5c1e',2.5,e);line(g,[[q[0]-5,y+4],[q[0],y+9],[q[0]+5,y+4]],'#7a5c1e',2.5,e);g.globalAlpha=1});
+  }});
+function grip(S,x,y){var l=S.line;for(var i=0;i<2;i++)if(Math.hypot(x-l[i][0],y-l[i][1])<38)return i;var u=(x-l[0][0])/(l[1][0]-l[0][0]);return u>0&&u<1&&Math.abs(y-mix(l[0][1],l[1][1],u))<24?2:-1}
+function shape(g,k,r){g.beginPath();if(k===0)g.arc(0,0,r,0,7);else if(k===1){g.moveTo(0,-r*1.2);g.lineTo(r*1.1,r*.8);g.lineTo(-r*1.1,r*.8);g.closePath()}else if(k===2)g.rect(-r*.85,-r*.85,r*1.7,r*1.7);else if(k===3){g.moveTo(0,-r*1.4);g.quadraticCurveTo(r*1.2,0,0,r*1.4);g.quadraticCurveTo(-r*1.2,0,0,-r*1.4)}else if(k===4){for(var i=0;i<10;i++){var a=i*Math.PI/5,q=i%2?r*.55:r*1.3;g.lineTo(Math.sin(a)*q,-Math.cos(a)*q)}g.closePath()}else{g.arc(0,0,r*1.1,.6,5.2);g.quadraticCurveTo(-r*.1,0,Math.cos(.6)*r*1.1,Math.sin(.6)*r*1.1)}g.fill();g.stroke()}
+function count(S){var l=S.line,dx=l[1][0]-l[0][0],dy=l[1][1]-l[0][1],m=Math.hypot(dx,dy);dx/=m;dy/=m;S.n=0;S.p.forEach(function(p){var ax=p.x-l[0][0],ay=p.y-l[0][1],s=ax*dx+ay*dy;p.in=Math.abs(ax*dy-ay*dx)<BAND;p.lx=l[0][0]+dx*s;p.ly=l[0][1]+dy*s;if(p.in)S.n++})}
+function best(S){var b=null,n=-1;for(var i=0;i<60;i++){S.line=[[34,300+Math.random()*110],[566,30+Math.random()*100]];count(S);if(S.n>n){n=S.n;b=S.line}}S.line=b;count(S)}
+
+/* ================= 四位一體的圓：上半是意識，下半是無意識；直的是主導—弱勢軸，橫的是可以輕微浮動的輔助軸 ================= */
+var PY=222,PR=178,T0=.3,TMAX=.42;
+function onLeft(k){return k==='S'||k==='T'}
+function seat(i,k,tau){if(i===0)return[300,PY-110];if(i===3)return[300,PY+112];var d=onLeft(k)?-1:1;return[300+d*Math.cos(tau)*120,PY+d*Math.sin(tau)*120]}
+function psyche(g,al,ca,cb,a,b){if(al<.01)return;g.save();g.beginPath();g.arc(300,PY,PR,0,7);g.clip();g.globalAlpha=al;g.fillStyle=rgb(mc(ca,[20,30,36],.52));g.fillRect(300-PR,PY-PR,PR*2,PR);g.fillStyle=rgb(mc(cb,[14,16,26],.74));g.fillRect(300-PR,PY,PR*2,PR);g.globalAlpha=1;
+  text(g,a,388,PY-76,120,rgb(mc(ca,[255,255,255],.3)),al*.2,'center',700);text(g,b,388,PY+82,120,rgb(mc(cb,[255,255,255],.2)),al*.17,'center',700);g.restore()}
+function cross(g,av,ah,tau){line(g,[[300,PY-PR],[300,PY+PR]],C.cream,3,av*.8);var x=Math.cos(tau)*PR,y=Math.sin(tau)*PR;line(g,[[300-x,PY-y],[300+x,PY+y]],C.cream,3,ah*.8)}
+function rim(g,al,hz){g.globalAlpha=al;g.strokeStyle=C.cream;g.lineWidth=3;g.beginPath();g.arc(300,PY,PR,0,7);g.stroke();g.globalAlpha=1;g.setLineDash([3,8]);line(g,[[300-PR,PY],[300+PR,PY]],C.gold,2,hz*.9);g.setLineDash([])}
+function plate(g,s,al){if(al<.01)return;g.globalAlpha=al;g.fillStyle='#efe3bf';g.beginPath();g.roundRect(252,PY-20,96,40,8);g.fill();text(g,s,300,PY+2,25,'#26372e',al,'center',700)}
+function seatName(g,i,k,o,al){var n=POSN[i];if(i===0||i===3)text(g,n,o.x+o.r+10,o.y,20,C.cream,al,'left',700);else if(onLeft(k))text(g,n,300-PR-9,o.y,20,C.cream,al,'right',700);else text(g,n,300+PR+9,o.y,20,C.cream,al,'left',700)}
+function halves(g,ca,cb,a,b,al){text(g,'意識',62,52,24,C.cream,al,'center',700);text(g,ATN[a],62,83,22,rgb(ca),al,'center',700);text(g,'無意識',62,366,24,C.cream,al,'center',700);text(g,ATN[b],62,397,22,rgb(cb),al,'center',700)}
+function lean(t){return onLeft(TYPES[t].c[1][0])?T0:-T0}
+
+/* ================= MBTI 與經典榮格 ================= */
+make('mbti',{ends:[['MBTI','八維'],['經典','榮格']],start:0,alt:'MBTI 和八維有八個獨立的功能，從中選出四個排成功能疊；經典榮格上半是意識、下半是無意識，輔助軸可以輕微浮動',pair:['看 MBTI','換成經典榮格'],
+  extra:[['換掉輔助功能',function(A){var S=A.S,k=TYPES[S.type].m[1][0];S.flip[k]=!S.flip[k];told(A,k)},function(A,z){return z===0}],
+    ['讓輔助軸浮動',function(A){A.S.want=-lean(A.S.type)},function(A,z){return z===1}]],
+  say:function(z,A){var S=A.S,t=S.type,q=TYPES[t],e=t[0]==='E',a=t[0],b=other(a),x=q.c[1][0],y=OPP[x];
+    if(z===0)return'<b>MBTI 的 '+t+'：'+stack(q.m)+'。</b>在 MBTI 和八維的概念裡，八個功能是八個各自獨立的維度，內傾或外傾是每個功能附帶的屬性。功能疊就是從八個之中選出四個，按次序排列。';
+    if(z===.5)return'八個獨立的功能，正在併回四個功能；內外傾改由意識和無意識決定。';
+    if(S.was)return'<b>'+S.was+' 轉成了 '+t+'。</b>'+ZH[y]+'沉了下去，'+ZH[x]+'浮了上來，跟著意識變成'+ATN[a]+'，所以是 '+nm(q.c[0])+'-'+nm([x,a])+'，不是 '+nm(q.c[0])+'-'+nm([x,b])+'。輔助功能未必完全分化穩定，也沒有主導那種絕對地位，所以這兩個類型之間本來就有互換的彈性。';
+    return'<b>經典榮格的 '+t+'：'+stack(q.c)+'。</b>整個意識是'+ATN[a]+'的，整個無意識是'+ATN[b]+'的。主導在最上面，弱勢被壓在最深處；中間的輔助軸可以輕微浮動，浮上意識的一端就是輔助功能。'+(e?'':'主導功能也由 '+nm(q.m[0])+' 變成 '+nm(q.c[0])+'，因為榮格的 '+t[3]+' 說的就是主導功能。')},
+  init:function(A){var S=A.S;S.type='ENFJ';S.o={};S.flip={};S.held=null;S.was=null;S.want=S.tau=lean(S.type);S.dy=0;S.ca=AT.E.slice();S.cb=AT.I.slice();'TFSN'.split('').forEach(function(k){S.o[k]={x:300,y:220,r:38,c:AT.E.slice()}})},
+  setup:function(A,box){typeGrid(A,box,function(){var S=A.S;S.flip={};S.was=null;S.want=S.tau=lean(S.type);A.note=null;A.show()})},
+  hit:function(A,x,y){return pickOrb(A,x,y)!=null},
+  grab:function(A,x,y){var S=A.S;S.held=pickOrb(A,x,y);S.hy=null;S.role=TYPES[S.type].c.findIndex(function(f){return f[0]===S.held})},
+  drag:function(A,x,y,dx,dy){var S=A.S;if(A.goal<.5){S.hy=clamp(y,100,340);return}
+    if(S.role===1||S.role===2){var d=onLeft(S.held)?-1:1,v=S.tau+d*dy/120;if(Math.abs(v)>TMAX+.05)A.say('<b>不能轉得太過。</b>再轉過去，輔助功能就會越過主導的位置。它可以浮動，卻取代不了主導。');S.tau=S.want=clamp(v,-TMAX,TMAX);float(A)}
+    else{S.dy=clamp(S.dy+dy*.35,-26,26);A.say('<b>主導和弱勢這條軸比較固定，</b>推它一下，很快就回到原位。可以浮動的是中間的輔助軸。')}},
+  drop:function(A){var S=A.S,k=S.held,y=S.hy;S.held=null;S.hy=null;S.want=lean(S.type);if(A.goal>.5||!k||y==null)return;var f=TYPES[S.type].m.filter(function(q){return q[0]===k})[0],now=S.flip[k]?other(f[1]):f[1],want=y<220?'E':'I';if(want===now)return;S.flip[k]=!S.flip[k];told(A,k)},
+  draw:function(g,A){var S=A.S,t=A.t,e=smooth(0,1,A.v),q,X=[105,235,365,495],Y={E:142,I:298},P=[],z8=1-Math.exp(-A.dt*8);
+    if(A.goal>.5)S.flip={};else{S.was=null;S.want=lean(S.type)}
+    if(!(S.held&&A.goal>.5)){S.tau+=(S.want-S.tau)*(1-Math.exp(-A.dt*2.6));if(A.goal>.5)float(A);S.dy+=-S.dy*(1-Math.exp(-A.dt*6))}
+    q=TYPES[S.type];var a=S.type[0],b=other(a),tau=S.tau+(S.held?0:Math.sin(t*1.2)*.035);S.ca=mc(S.ca,AT[a],z8);S.cb=mc(S.cb,AT[b],z8);
+    g.fillStyle='#20282b';g.fillRect(A.L,A.T,A.R-A.L,A.B-A.T);
+    psyche(g,e,S.ca,S.cb,a,b);rim(g,e,e);cross(g,e,e,tau);halves(g,S.ca,S.cb,a,b,e);
+    text(g,'八個獨立的功能，選出其中四個',300,34,22,C.cream,(1-e)*.85);
+    [['E','外傾'],['I','內傾']].forEach(function(r){var al=1-e;g.setLineDash([2,10]);line(g,[[54,Y[r[0]]],[560,Y[r[0]]]],rgb(AT[r[0]]),2,al*.6);g.setLineDash([]);text(g,r[1],24,Y[r[0]],19,rgb(AT[r[0]]),al)});
+    plate(g,Math.abs(tau)<.1?S.type.replace(q.c[1][0],'X'):S.type,e);
+    'TFSN'.split('').forEach(function(k){var mi=q.m.findIndex(function(f){return f[0]===k}),ci=q.c.findIndex(function(f){return f[0]===k}),ma=S.flip[k]?other(q.m[mi][1]):q.m[mi][1],p=seat(ci,k,tau),held=S.held===k&&S.hy!=null&&A.goal<.5,gy=p[1]+(ci===0||ci===3?S.dy:0),x=mix(X[mi],p[0],e),y=mix(held?S.hy:Y[ma],gy,e);
+      if(held)ma=S.hy<220?'E':'I';
+      var o=S.o[k],z=1-Math.exp(-A.dt*(S.held&&e>.95?24:8)),at=e<.5?ma:(ci<2?a:b),r=mix(45-mi*4.7,[46,38,33,30][ci],e);o.x+=(x-o.x)*z;o.y+=(y-o.y)*(held?.6:z);o.r+=(r-o.r)*z8;o.c=mc(o.c,AT[at],z8);P.push({k:k,m:mi,c:ci,o:o,at:at})});
+    /* 八維：沒有選中的四個功能也各自存在 */
+    if(e<.99)q.m.forEach(function(f,i){var k=f[0],at=S.flip[k]?other(f[1]):f[1],o=S.o[k],gh=Math.abs(o.y-Y[other(at)])<60?0:1,r=33-i*2;S.gh=S.gh||{};S.gh[k]=(S.gh[k]||0)+(gh-(S.gh[k]||0))*z8;orb(g,X[i],Y[other(at)],r,AT[other(at)],.2*(1-e)*S.gh[k]);text(g,k+other(at).toLowerCase(),X[i],Y[other(at)]+1,21,C.cream,.5*(1-e)*S.gh[k],'center',700)});
+    var ord=P.slice().sort(function(p,r){return p.m-r.m}),pts=ord.map(function(p){return[p.o.x,p.o.y]});line(g,pts,C.cream,3,.35*(1-e));
+    var u=(t*.55)%4,s=Math.min(2.999,u),i=Math.floor(s),fr=smooth(0,1,s-i);if(u<3&&e<.5){var p0=pts[i],p1=pts[i+1],jump=ord[i].at!==ord[i+1].at,hx=mix(p0[0],p1[0],fr),hy=mix(p0[1],p1[1],fr)-Math.sin(fr*Math.PI)*(jump?52:8);g.fillStyle='#fff8e2';g.globalAlpha=1-e*2;g.beginPath();g.arc(hx,hy,7,0,7);g.fill();g.globalAlpha*=.25;g.beginPath();g.arc(hx,hy,15,0,7);g.fill();g.globalAlpha=1}
+    P.forEach(function(p){orb(g,p.o.x,p.o.y,p.o.r,p.o.c,1);text(g,p.k+p.at.toLowerCase(),p.o.x,p.o.y+1,p.o.r>36?27:22,'#1a222d',1,'center',700);seatName(g,p.c,p.k,p.o,e*e)});
+    ['主導','輔助','第三','弱勢'].forEach(function(n,i){text(g,n,X[i],408,20,C.cream,(1-e)*.95)});
+  }});
+/* 輔助軸的另一端浮上意識：換成另一個類型 */
+function float(A){var S=A.S;if(S.tau*lean(S.type)>=0)return;var old=S.type,x=TYPES[old].c[1][0];S.type=old.replace(x,OPP[x]);S.was=old;if(S.held)S.role=3-S.role;else S.want=lean(S.type);
+  [].forEach.call(document.querySelectorAll('[data-ax="mbti"] .ax-types button'),function(b){b.setAttribute('aria-pressed',String(b.textContent===S.type))});A.note=null;A.show()}
+function pickOrb(A,x,y){var r=null;Object.keys(A.S.o).forEach(function(k){var o=A.S.o[k];if(Math.hypot(o.x-x,o.y-y)<46)r=k});return r}
+function told(A,k){var S=A.S,f=TYPES[S.type].m.filter(function(p){return p[0]===k})[0],n=S.flip[k]?other(f[1]):f[1];A.say('<b>你把 '+nm([k,other(n)])+' 換成了 '+nm([k,n])+'。</b>在八維的概念裡，這是兩個各自獨立的功能，不是同一個功能換了態度。內外傾是它們本身的屬性，不需要用意識或無意識來解釋。')}
+
+/* ================= 意識與功能的分化 ================= */
+make('split',{ends:[['',''],['','']],start:0,nobar:true,alt:'內傾和外傾先分開，各自同化整個意識和無意識，四個功能再逐步歸位',pair:[],
+  say:function(z,A){var n=A.S.n,c=A.S.type,q=TYPES[c].c,a=c[0],b=other(a),f=q.map(function(x){return ZH[x[0]]});
+    return['<b>起點：內傾和外傾還混在一起。</b>分不出意識和無意識，更談不上有哪些功能。','<b>第一步：態度先分化。</b>'+ATN[a]+'同化了整個意識，'+ATN[b]+'同化了整個無意識，替意識作出補償。功能仍然混在無意識裡，認不出來。',
+      '<b>第二步：'+f[0]+'升上意識，成為主導功能。</b>它原本在'+ATN[b]+'的無意識裡，一進入意識，就被同化成'+ATN[a]+'。','<b>第三步：'+f[3]+'被壓到最深處，成為弱勢功能。</b>它跟'+f[0]+'直接相對，一上一下。有些人的發展會停在這裡，其餘兩個功能仍未分清。',
+      '<b>第四步：'+f[1]+'也浮上意識，成為輔助功能。</b>它跟'+f[0]+'沒有直接衝突，同樣被意識同化成'+ATN[a]+'。','<b>第五步：'+f[2]+'留在無意識，成為次弱勢功能。</b>四個功能都歸位了，這就是 '+c+'：'+stack(q)+'。小寫的 i 和 e 來自它所在的意識或無意識，不是功能自己帶著的。橫著的輔助軸可以輕微浮動，不像直的那條軸般固定。'][n]},
+  init:function(A){var S=A.S;S.type='ISTJ';S.n=0;S.sp=0;S.o={};S.ca=AT.I.slice();S.cb=AT.E.slice();S.tau=lean(S.type);'TFSN'.split('').forEach(function(k){S.o[k]={x:300,y:300,r:30,a:0,l:0,c:[150,150,150]}});S.d=[];
+    for(var i=0;i<420;i++)S.d.push({r:Math.sqrt(Math.random()),q:Math.random()*6.28,s:i%2,w:.12+Math.random()*.25,z:5+Math.random()*13,hx:Math.random(),hy:Math.random()*2-1})},
+  setup:function(A,box,button){var S=A.S;typeGrid(A,box,function(){upd()});
+    var p=button('上一步',function(){S.n=Math.max(0,S.n-1);upd()}),n=button('下一步',function(){S.n=S.n>=5?0:S.n+1;upd()});n.className+=' ax-go';
+    function upd(){p.disabled=S.n===0;n.textContent=S.n>=5?'重新開始':'下一步';A.note=null;A.show()}upd()},
+  hit:function(){return false},drag:function(){},
+  draw:function(g,A){var S=A.S,t=A.t,q=TYPES[S.type].c,n=S.n,k=1-Math.exp(-A.dt*3.4),a=S.type[0],b=other(a);
+    g.fillStyle='#1a2320';g.fillRect(A.L,A.T,A.R-A.L,A.B-A.T);
+    S.sp+=((n>0?1:0)-S.sp)*(1-Math.exp(-A.dt*2.2));S.ca=mc(S.ca,AT[a],k);S.cb=mc(S.cb,AT[b],k);S.tau+=(lean(S.type)-S.tau)*k;
+    var sp=S.sp,fl=smooth(.35,1,sp),mv=smooth(0,1,sp),tau=S.tau+Math.sin(t*1.2)*.035;
+    g.fillStyle='#27302f';g.beginPath();g.arc(300,PY,PR,0,7);g.fill();psyche(g,fl,S.ca,S.cb,a,b);
+    /* 內傾和外傾的微粒：先混在一起，再各自充滿上半或下半 */
+    g.save();g.beginPath();g.arc(300,PY,PR,0,7);g.clip();
+    S.d.forEach(function(d){var an=d.q+t*d.w,up=(d.s===0)===(a==='I')?-1:1,xx=d.hy*PR*.96,w=Math.sqrt(Math.max(0,PR*PR-xx*xx)),px=300+mix(Math.cos(an)*d.r*PR,xx,mv)+Math.sin(t*.7+d.q*3)*4,py=PY+mix(Math.sin(an)*d.r*PR,up*(5+d.hx*(w-8)),mv)+Math.cos(t*.6+d.q*5)*4;g.globalAlpha=mix(.5,.17,fl);g.fillStyle=rgb(d.s===0?AT.I:AT.E);g.beginPath();g.arc(px,py,d.z*mix(1,.8,fl),0,7);g.fill()});g.restore();g.globalAlpha=1;
+    S.pu=(S.pu||0)+((n>=3?1:0)-(S.pu||0))*k;S.pv=(S.pv||0)+((n>=4?1:0)-(S.pv||0))*k;
+    rim(g,1,fl);cross(g,S.pu,S.pv,tau);halves(g,S.ca,S.cb,a,b,fl);
+    S.nl=S.nl||[0,0,0,0];var need=[2,4,5,3];
+    plate(g,n>=4?S.type:S.type.replace(q[1][0],'X'),S.pu);
+    q.forEach(function(f,i){var o=S.o[f[0]],on=n>=need[i],x=300+Math.cos(t*.55+i*1.57)*58,y=PY+88+Math.sin(t*.65+i*1.57)*26,r=28,p=seat(i,f[0],tau);
+      if(on){x=p[0];y=p[1];r=[48,40,36,33][i]}else if(n>=3){x=mix(300,p[0],n>=4?1:.95)+Math.sin(t*.6+i*2)*5;y=PY+(n>=4?p[1]-PY:48)+Math.cos(t*.7+i*2)*5}
+      o.x+=(x-o.x)*k;o.y+=(y-o.y)*k;o.r+=(r-o.r)*k;o.l+=((on?1:0)-o.l)*k;o.a+=((n>0?1:0)-o.a)*k;
+      o.c=mc(o.c,on?mc(i<2?S.ca:S.cb,[255,255,255],.12):[128,134,142],k);S.nl[i]+=((on?1:0)-S.nl[i])*k;
+      orb(g,o.x,o.y,o.r,o.c,o.a*mix(.6,1,o.l));text(g,'？',o.x,o.y+1,22,C.cream,(1-o.l)*o.a*.85);text(g,ZH[f[0]],o.x,o.y+1,o.r>44?25:o.r>37?22:19,'#1a222d',o.l,'center',700);seatName(g,i,f[0],o,S.nl[i])});
+    for(var s=0;s<6;s++){g.globalAlpha=s<=n?1:.3;g.fillStyle=C.gold;g.beginPath();g.arc(300+(s-2.5)*22,424,s===n?6:4,0,7);g.fill()}g.globalAlpha=1;
+  }});
 })();

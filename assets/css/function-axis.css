@@ -15,4 +15,22 @@
 .ax .ax-say{min-height:5.3em;margin:0}.ax .ax-say b{color:var(--head)}
 .ax button:focus-visible,.ax input:focus-visible{outline:3px solid var(--gold)!important;outline-offset:3px}
 @media(max-width:520px){.ax-bar{gap:8px}.ax button.ax-end{font-size:16px}.ax button.ax-end b{display:block;margin:0;line-height:1.2}.ax button.ax-b{padding:8px 13px}}
+.ax .ax-types{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:0 0 12px}
+.ax .ax-types button.ax-b{padding:4px 0;min-height:42px;font-size:15px}
+.ax button.ax-b[hidden]{display:none}.ax button.ax-b:disabled{opacity:.4;cursor:default}
+.ax button.ax-sub{border-color:var(--cj-line)}.ax button.ax-sub:hover{border-color:var(--gold)}
+.ax button.ax-go,.ax button.ax-go:hover{background:var(--on);color:var(--ont)}
+@media(max-width:620px){.ax .ax-types{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* MBTI 與經典榮格功能疊對照表 */
+.article-body .stack-compare{display:table;width:100%;margin:18px 0 26px;font-size:16px;line-height:1.4;text-align:center}
+.article-body .stack-compare :is(th,td){padding:7px 4px}
+.article-body .stack-compare thead th{background:var(--cj-green-soft);font-weight:600}
+.article-body .stack-compare tbody th{font-weight:600}
+.article-body .stack-compare .att :is(th,td){background:var(--cj-paper-deep);font-weight:700;color:#7a5c1e}
+.article-body .stack-compare .diff{font-weight:700;color:#b23a2a}
+.article-body .stack-compare .jung{border-left:2px solid var(--cj-gold)}
+@media(max-width:620px){.article-body .stack-compare{font-size:14px;table-layout:fixed}.article-body .stack-compare :is(th,td){padding:6px 0}.article-body .stack-compare tr>:first-child{width:3.4em}.article-body .stack-compare thead tr+tr th{font-size:12px}}
+html[data-theme="night"] .article-body .stack-compare thead th{background:#18263d}
+html[data-theme="night"] .article-body .stack-compare .att :is(th,td){background:#1b2a44;color:#e2bd63!important}
+html[data-theme="night"] .article-body .stack-compare .diff{color:#f29b8c!important}
 html[data-theme="night"] .ax{--head:#e7c96f;--muted:#a6b2c5;--goldt:#e2bd63;--on:#29466e;--ont:#f1d486}
