@@ -21,10 +21,10 @@
 <meta property="og:description" content="{{ page.description | escape }}">
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta property="og:image" content="{{ '/img/logo2.jpeg' | absolute_url }}">
-<script>document.documentElement.className += ' gd-js';</script>
+<script>(function(d,l){d.className+=' gd-js';d.setAttribute('data-gd-tab',l.hash==='#mbti'?'mbti':l.hash==='#quiz'||(!l.hash&&/[?&]type=/.test(l.search))?'quiz':'route')})(document.documentElement,location);</script>
 <link rel="stylesheet" href="{{ '/assets/css/site-chrome.css' | relative_url }}">
 {% include site-theme-links.html %}
-<link rel="stylesheet" href="{{ '/assets/css/guide.css?v=20261217' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/guide.css?v=20261217b' | relative_url }}">
 <noscript><style>.gd .gd-path[hidden]{display:block}</style></noscript>
 {% include seo-canonical.html %}
 </head>
@@ -34,17 +34,17 @@
 
 <section class="gd-hero">
   <div class="gd-wrap">
-    <h1>新手導覽</h1>
-    <p class="gd-lead"><span class="gd-d">網站有一百多篇文章，不必全部讀完。</span>照著主線走六站、{{ total }} 篇文章，大約 {{ total_minutes }} 分鐘，就能看懂自己的類型描述在說什麼。</p>
-    <div class="gd-entries">
-      <a class="gd-entry" href="#s1"><strong>我是第一次接觸</strong><span class="gd-d">不需要任何基礎，從榮格為什麼要分類型開始。</span><em class="gd-d">由第一站開始 ↓</em><i class="gd-m" aria-hidden="true">↓</i></a>
-      <a class="gd-entry" href="#quiz"><strong>我剛做完測驗</strong><span class="gd-d">選出你的主導類型，拿一條六篇的短路線。</span><em class="gd-d">選我的類型 ↓</em><i class="gd-m" aria-hidden="true">↓</i></a>
-      <a class="gd-entry" href="#mbti"><strong>我懂 MBTI 或八維</strong><span class="gd-d">先看三套系統差在哪裡，再接回主線。</span><em class="gd-d">看轉換路線 ↓</em><i class="gd-m" aria-hidden="true">↓</i></a>
+    <div class="gd-title"><h1>新手導覽</h1>
+    <p class="gd-lead"><span class="gd-d">網站有一百多篇文章，不必全部讀完。</span>照著主線走六站、{{ total }} 篇文章，大約 {{ total_minutes }} 分鐘，就能看懂自己的類型描述在說什麼。</p></div>
+    <div class="gd-tabs" data-tabs aria-label="選擇路線">
+      <a class="gd-tab" id="tab-route" href="#route" data-tab="route"><strong>我是第一次接觸</strong><span class="gd-d">六站主線，由榮格為什麼要分類型開始</span></a>
+      <a class="gd-tab" id="tab-quiz" href="#quiz" data-tab="quiz"><strong>我剛做完測驗</strong><span class="gd-d">選出你的主導類型，拿一條六篇的短路線</span></a>
+      <a class="gd-tab" id="tab-mbti" href="#mbti" data-tab="mbti"><strong>我懂 MBTI 或八維</strong><span class="gd-d">先看三套系統差在哪裡，再接回主線</span></a>
     </div>
   </div>
 </section>
 
-<section class="gd-light" aria-labelledby="route-h">
+<section id="route" class="gd-panel" data-panel="route" aria-labelledby="route-h">
   <div class="gd-wrap">
     <div class="gd-head gd-head-split" data-reveal>
       <div>
@@ -53,10 +53,6 @@
       </div>
       <p class="gd-progress" aria-live="polite">已讀 <span data-done>0</span> / {{ total }} 篇</p>
     </div>
-    <nav class="gd-map gd-d" aria-label="六站總覽">
-      {% for station in guide.stations %}<a href="#s{{ forloop.index }}" data-reveal style="--i:{{ forloop.index0 }}"><span>第 {{ forloop.index }} 站</span><strong>{{ station.name }}</strong></a>{% endfor %}
-    </nav>
-
     {% for station in guide.stations %}
     <section class="gd-st{% if forloop.first %} is-open{% endif %}" id="s{{ forloop.index }}" data-station>
       <h3 class="gd-m"><button type="button" class="gd-fold" data-fold aria-controls="s{{ forloop.index }}-list" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"><span class="gd-n">{{ forloop.index }}</span><span class="gd-fold-t">{{ station.title }}</span><span class="gd-count" data-count></span><span class="gd-sign" aria-hidden="true"></span></button></h3>
@@ -85,7 +81,7 @@
   </div>
 </section>
 
-<section id="quiz" class="gd-anchor" aria-labelledby="quiz-h">
+<section id="quiz" class="gd-panel" data-panel="quiz" aria-labelledby="quiz-h">
   <div class="gd-wrap gd-quiz">
     <div class="gd-pick" data-reveal>
       <h2 id="quiz-h">剛做完測驗？由你的類型讀起</h2>
@@ -112,7 +108,7 @@
   </div>
 </section>
 
-<section id="mbti" class="gd-deep gd-anchor" aria-labelledby="mbti-h">
+<section id="mbti" class="gd-panel" data-panel="mbti" aria-labelledby="mbti-h">
   <div class="gd-wrap">
     <div class="gd-head" data-reveal>
       <h2 id="mbti-h">由 MBTI、八維或 16p 過來</h2>
@@ -124,7 +120,7 @@
   </div>
 </section>
 
-<section aria-labelledby="faq-h">
+<section class="gd-deep" aria-labelledby="faq-h">
   <div class="gd-wrap">
     <div class="gd-head" data-reveal>
       <h2 id="faq-h">心裡有疑問？直接找那一篇</h2>
@@ -152,6 +148,6 @@
 </section>
 </main>
 {% include footer.html %}
-<script src="{{ '/assets/js/guide.js?v=20261217' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/guide.js?v=20261217b' | relative_url }}" defer></script>
 </body>
 </html>

@@ -132,7 +132,7 @@ description: '以卡爾·榮格《心理類型》為基礎，認識經典榮格�
       {% if ig_posts and ig_posts.size > 0 %}
       <div class="ig-grid">{% for post in ig_posts limit: 8 %}<a class="ig-card" href="{{ post.url }}" target="_blank" rel="noopener"><img src="{{ post.image | relative_url }}" alt="{{ post.alt | default: 'Instagram 貼文' | truncate: 80 | escape }}" loading="lazy" onerror="this.hidden=true"></a>{% endfor %}</div>
       {% else %}
-      <div class="ig-empty">Instagram 貼文區已預留。提供貼文資料或完成帳號串接後，這裡就能顯示最新內容。</div>
+      <div class="ig-empty">暫時未能載入最新貼文，歡迎直接到 Instagram 瀏覽。</div>
       {% endif %}
       <div class="ig-actions"><a class="ig-button" href="https://www.instagram.com/mbti.info.hk/" target="_blank" rel="noopener">瀏覽 Instagram</a><a class="ig-button follow" href="https://www.instagram.com/mbti.info.hk/" target="_blank" rel="noopener">◎　在 Instagram 上追蹤</a></div>
     </div>

@@ -57,7 +57,7 @@ stations:
     items:
       - { url: "/post-1574.html", title: "什麼是主導功能／力比多？", note: "一次看完八種類型各自在追求什麼" }
       # 這一項代表「八篇類型描述讀其中一篇」，連到頁面下方的類型選擇區
-      - { url: "#type", title: "你的主導類型描述", note: "在下面選類型，八篇中讀一篇就好" }
+      - { url: "#type", title: "你的主導類型描述", note: "按進去選類型，八篇中讀一篇就好" }
     more:
       - { url: "/post-1586.html", title: "為何測驗不完全可靠" }
       - { url: "/post-3399.html", title: "類型典型角色／名人列表" }
