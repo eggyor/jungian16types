@@ -16,7 +16,7 @@
     <li><a href="{{ type.type_url | relative_url }}">{{ type.name }}類型</a></li>
   </ol>
   <a class="btn result-read" href="{{ '/guide/' | relative_url }}?type={{ type.fn }}#quiz">看 {{ type.code }} 的完整短路線<span class="result-arrow" aria-hidden="true">→</span></a>
-  {% assign combo = page.title | split: "（" | last | split: "）" | first %}<a class="btn result-read" href="{{ '/metaphor-auxiliary-function/' | relative_url }}?type={{ combo }}">{% if combo contains "X" %}玩玩看 {{ type.code }} 的兩種組合{% else %}玩玩看 {{ combo }} 的組合效果{% endif %}<span class="result-arrow" aria-hidden="true">→</span></a>
+  {% assign combo = page.type_code %}<a class="btn result-read" href="{{ '/metaphor-auxiliary-function/' | relative_url }}?type={{ combo }}">{% if combo contains "X" %}玩玩看 {{ type.code }} 的兩種組合{% else %}玩玩看 {{ combo }} 的組合效果{% endif %}<span class="result-arrow" aria-hidden="true">→</span></a>
 </section>{% endif %}{% endfor %}
 <section class="result-section jung-section">
   <p class="result-kicker">榮格原文節錄</p>

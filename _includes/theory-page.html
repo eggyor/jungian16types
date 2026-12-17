@@ -177,6 +177,22 @@ table.stack{width:100%;min-width:440px;border-collapse:collapse;background:#fff;
 .primary{min-height:40px;display:inline-flex;align-items:center;padding:0 24px;border:0;border-radius:4px;background:var(--navy);color:var(--card);font-size:14px;font-weight:700;text-decoration:none;cursor:pointer}
 .primary:hover{background:#1E3C61}
 
+/* ---------- 全部文章一覽 ---------- */
+.allposts{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.allposts summary{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 18px;cursor:pointer;list-style:none;font-size:17px;font-weight:600}
+.allposts summary::-webkit-details-marker{display:none}
+.allposts summary::after{content:"";width:9px;height:9px;margin:-4px 4px 0 auto;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.allposts[open] summary::after{margin-top:4px;transform:rotate(225deg)}
+.allposts summary span{font-size:14px;font-weight:400;color:var(--muted)}
+.allposts summary:focus-visible,.allposts a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.allgrid{columns:3 260px;column-gap:32px;padding:4px 18px 20px}
+.allgrid section{margin-bottom:20px}
+.allgrid h2{margin:0 0 4px;padding-bottom:5px;border-bottom:1px solid var(--line2);font-size:16px;break-after:avoid}
+.allgrid ul{list-style:none;margin:0;padding:0}
+.allgrid li{break-inside:avoid;border-bottom:1px solid var(--line3)}
+.allgrid a{display:block;padding:7px 0;font-size:15px;line-height:1.5;text-decoration:none}
+.allgrid a:hover{text-decoration:underline;text-underline-offset:4px}
+
 /* ---------- 手機版 ---------- */
 @media (max-width:760px){
   .wrap{padding:0 16px}
@@ -257,6 +273,13 @@ table.stack{width:100%;min-width:440px;border-collapse:collapse;background:#fff;
 
 <main class="wrap">
   <div class="stage" id="stage"></div>
+  {%- comment -%} 直接寫在網頁裡的文章連結，讓搜尋引擎和沒有執行程式的瀏覽器都能找到全部文章；新文章會自動加入。 {%- endcomment -%}
+  {% assign theory_posts = site.posts | where_exp: "item", "item.categories contains '理論文章'" %}
+  <details class="allposts"><summary>全部文章一覽<span>{{ theory_posts.size }} 篇</span></summary>
+    <div class="allgrid">{% assign theory_sections = "基礎概念101,類型描述,常見問題,系統對比,人物分析,站主銳評,榮格原文" | split: "," %}{% for section_name in theory_sections %}{% assign section_posts = theory_posts | where: "subcategory", section_name %}{% if section_posts.size > 0 %}
+      <section><h2>{{ section_name }}</h2><ul>{% for post in section_posts %}<li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>{% endfor %}</ul></section>{% endif %}{% endfor %}
+    </div>
+  </details>
 </main>
 {% include footer.html %}
 
