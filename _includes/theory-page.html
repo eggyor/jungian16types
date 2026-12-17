@@ -2754,7 +2754,7 @@ var BANNER_PATHS = {
 function headHtml(cat){
   var banner = BANNER_PATHS[cat.key] ? '<div class="banner"><img src="'+esc(BANNER_PATHS[cat.key].replace('.webp','-1400.webp'))+'" srcset="'+esc(encodeURI(decodeURI(BANNER_PATHS[cat.key])).replace('.webp','-800.webp'))+' 800w, '+esc(encodeURI(decodeURI(BANNER_PATHS[cat.key])).replace('.webp','-1400.webp'))+' 1400w" sizes="(max-width:900px) 400px, 1200px" width="1920" height="392" alt="'+esc(cat.name)+'橫額" loading="lazy" decoding="async"></div>' : '';
   return '<div class="phead"><h1>'+esc(cat.name)+'</h1><span class="en">'+esc(cat.en)+'</span></div>'+
-    '<p class="lead">'+esc(cat.lead)+'</p>'+
+    '<p class="lead">'+esc(cat.lead)+(cat.key==='types' ? ' <a href="{{ '/theory/types/compare/' | relative_url }}">兩個類型並排比較</a>' : '')+'</p>'+
     banner;
 }
 

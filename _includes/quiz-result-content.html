@@ -6,6 +6,7 @@
   <h3>{{ type_article.title | escape }}</h3>
   <p class="result-preview type-preview">{{ result_articles.type_preview | strip_html | strip | escape }}<span class="result-ellipsis" aria-label="節錄未完">…</span></p>
   <a class="btn result-read" href="{{ result_articles.type_url | relative_url }}">閱讀類型描述全文<span class="result-arrow" aria-hidden="true">→</span></a>
+  <a class="btn result-read" href="{{ '/theory/types/compare/' | relative_url }}?a={{ page.dominant_function }}">和另一個類型比較<span class="result-arrow" aria-hidden="true">→</span></a>
 </section>
 {% for type in site.data.guide.types %}{% if type.fn == page.dominant_function %}<section class="result-section result-guide">
   <p class="result-kicker">接下來怎麼讀</p>

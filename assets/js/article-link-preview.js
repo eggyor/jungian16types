@@ -27,6 +27,7 @@
   };
 
   function loadPreview(link) {
+    if (link._term) return Promise.resolve({title: link._term.term, excerpt: link._term.def});
     const target = new URL(link.href, window.location.href);
     if (target.origin !== window.location.origin) return null;
 

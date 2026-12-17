@@ -1,0 +1,15 @@
+{%- comment -%} 長文目錄：自動收集小標題。文章開頭寫 toc: false 可以關掉。 {%- endcomment -%}
+<script>(function(){
+  var body=document.querySelector('.article-body');if(!body)return;
+  var heads=[].filter.call(body.querySelectorAll('h2,h3,h4'),function(h){return h.textContent.trim()&&!h.closest('.ax,.mp,details')});
+  if(heads.length<3||body.textContent.replace(/\s/g,'').length<1800)return;
+  var top=Math.min.apply(null,heads.map(function(h){return +h.tagName[1]}));
+  /* 只有一個最高層標題時，以下一層為主 */
+  if(heads.filter(function(h){return +h.tagName[1]===top}).length<2&&heads.some(function(h){return +h.tagName[1]>top}))top+=1;
+  heads=heads.filter(function(h){return +h.tagName[1]<=top+1});if(heads.length<3)return;
+  var box=document.createElement('details'),list=document.createElement('ol');box.className='toc';box.open=matchMedia('(min-width:901px)').matches;
+  box.innerHTML='<summary>目錄<span>'+heads.length+' 節</span></summary>';
+  heads.forEach(function(h,i){if(!h.id)h.id='section-'+(i+1);var li=document.createElement('li'),a=document.createElement('a');a.href='#'+encodeURIComponent(h.id);a.textContent=h.textContent.trim().replace(/[：:。]$/,'');if(+h.tagName[1]>top)li.className='sub';li.append(a);list.append(li)});
+  box.append(list);body.before(box);
+  list.addEventListener('click',function(e){if(e.target.closest('a')&&matchMedia('(max-width:900px)').matches)box.open=false});
+})();</script>

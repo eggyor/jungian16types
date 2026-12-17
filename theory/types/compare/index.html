@@ -1,0 +1,56 @@
+---
+layout: null
+title: 八種類型並排比較：Ni 和 Ne、Ti 和 Te、Fi 和 Fe、Si 和 Se 怎麼分
+permalink: /theory/types/compare/
+description: '選兩個榮格主導類型並排比較：關注什麼、追求什麼、典型形象與特徵、失衡時的表現。看清楚 Ni 和 Ne、Ti 和 Te、Fi 和 Fe、Si 和 Se 的分別。'
+---
+{%- comment -%} 內容直接讀取八篇類型描述，文章改了這裡會跟著更新。文章需保留原有的段落次序和「相關概念：」「典型形象：」「典型特徵：」「表現方式可能是：」。 {%- endcomment -%}
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }}｜經典榮格 Classic Jung</title>
+<meta name="description" content="{{ page.description | escape }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="經典榮格 Classic Jung">
+<meta property="og:locale" content="zh_HK">
+<meta property="og:title" content="八種類型並排比較">
+<meta property="og:description" content="{{ page.description | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ '/img/logo2.jpeg' | absolute_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/site-chrome.css' | relative_url }}">
+{% include site-theme-links.html %}
+<link rel="stylesheet" href="{{ '/assets/css/type-compare.css?v=20261218' | relative_url }}">
+{% include seo-canonical.html %}
+</head>
+<body>
+{% include header.html %}
+<main class="tc">
+  <h1>八種類型並排比較</h1>
+  <div class="tc-pick" hidden>
+    <label>類型一<select id="tc-a">{% for t in site.data.guide.types %}<option value="{{ t.fn }}">{{ t.fn }} {{ t.name }}</option>{% endfor %}</select></label>
+    <button type="button" id="tc-swap" aria-label="左右對調">⇄</button>
+    <label>類型二<select id="tc-b">{% for t in site.data.guide.types %}<option value="{{ t.fn }}">{{ t.fn }} {{ t.name }}</option>{% endfor %}</select></label>
+  </div>
+  <div class="tc-quick" hidden><span>常見疑問</span>{% assign pairs = "Ni,Ne|Ti,Te|Fi,Fe|Si,Se|Fi,Ti|Ni,Si" | split: "|" %}{% for pair in pairs %}<button type="button" data-pair="{{ pair }}">{{ pair | replace: ",", " 和 " }}</button>{% endfor %}</div>
+  <p class="tc-rel" id="tc-rel" aria-live="polite" hidden></p>
+  <div class="tc-cols">{% for t in site.data.guide.types %}{% assign post = site.posts | where: "url", t.type_url | first %}{% assign html = post.content | markdownify %}{% assign parts = html | split: "</h3>" %}
+    <section class="tc-col" data-fn="{{ t.fn }}" data-at="{{ t.attitude }}" data-f="{{ t.letter }}">
+      <h2><b>{{ t.fn }}</b>{{ t.name }}</h2>
+      <div><h3>關注什麼</h3><p>{{ parts[1] | split: "。" | first | strip_html | split: "主體關注" | last | strip }}</p></div>
+      <div><h3>追求什麼</h3><p>{{ parts[2] | split: "。" | first | strip_html | split: "類型渴望" | last | strip }}</p></div>
+      <div><h3>相關概念</h3><p>{{ html | split: "相關概念：" | last | split: "</p>" | first | strip_html | strip }}</p></div>
+      <div><h3>典型形象</h3><p>{{ html | split: "典型形象：" | last | split: "</p>" | first | strip_html | strip }}</p></div>
+      <div><h3>典型特徵</h3><ul>{{ html | split: "典型特徵：" | last | split: "<ul>" | slice: 1 | first | split: "</ul>" | first }}</ul></div>
+      <div><h3>被壓抑的一面</h3><p>{% assign opp = site.data.guide.types | where: "fn", t.inferior | first %}{{ opp.name }}（{{ t.inferior }}）</p></div>
+      <div><h3>失衡時可能</h3><ul>{{ html | split: "表現方式可能是" | last | split: "<ul>" | slice: 1 | first | split: "</ul>" | first }}</ul></div>
+      <p class="tc-more"><a href="{{ t.type_url | relative_url }}">{{ t.name }}類型全文</a></p>
+    </section>{% endfor %}
+  </div>
+  <p class="tc-note">典型特徵只供參考，類型的心理活動沒有固定的呈現形式。</p>
+</main>
+{% include footer.html %}
+<script src="{{ '/assets/js/type-compare.js?v=20261218' | relative_url }}"></script>
+</body>
+</html>
