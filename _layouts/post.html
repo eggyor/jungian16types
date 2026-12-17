@@ -68,7 +68,7 @@
     .article-tag-link { display:inline-flex; align-items:center; min-height:46px; padding:10px 20px; line-height:1.5; border:1px solid var(--line); border-radius:999px; background:var(--soft); color:var(--ink); font-size:14px; text-decoration:none; }
     .article-tag-link:hover { border-color:var(--green); color:#52613a; }
     .tag-empty { color:var(--muted); }
-    .cover { width:100%; max-height:520px; object-fit:cover; border-radius:12px; margin:10px 0 30px; }
+    .cover { width:100%; height:auto; max-height:520px; object-fit:cover; border-radius:12px; margin:10px 0 30px; }
     .article-body { overflow-wrap:anywhere; }
     .article-body h2,.article-body h3 { line-height:1.45; margin-top:2em; }
     .article-body img { max-width:100%; height:auto; }
@@ -113,7 +113,7 @@
         {% if page.tags and page.tags.size > 0 %}<div class="taxonomy">主題標籤：{% for tag in page.tags %}{% capture tag_page_path %}/tags/{{ tag }}/{% endcapture %}<a class="tag-chip" href="{{ tag_page_path | relative_url }}" aria-label="查看「{{ tag | escape }}」標籤的所有文章">{{ tag | escape }}</a>{% endfor %}</div>{% endif %}
       </header>
       {% if page.cover %}<img class="cover" src="{{ page.cover | relative_url | escape }}" alt="{{ page.cover_alt | default: page.title | escape }}"{% if page.cover_width and page.cover_height %} width="{{ page.cover_width }}" height="{{ page.cover_height }}"{% endif %} decoding="async" fetchpriority="high">{% endif %}
-      <div class="article-body">{{ content }}</div>
+      <div class="article-body">{{ content | replace: '<img src=', '<img loading="lazy" decoding="async" src=' }}</div>
       {% include guide-nav.html %}
             {% capture article_share_url %}https://jungian16types.com{{ page.url }}{% endcapture %}
       {% capture article_share_text %}{{ page.title }} {{ article_share_url | strip }}{% endcapture %}

@@ -6,6 +6,8 @@ categories:
   - 最新公告
 excerpt: "2026年10月經典榮格網站更新，主要內容包括煉金工房與理論概念詞典改版。"
 cover: /assets/images/img/2026-10-17-announcement002-cover.webp
+cover_width: 1520
+cover_height: 507
 cover_alt: "announcement002"
 ---
 

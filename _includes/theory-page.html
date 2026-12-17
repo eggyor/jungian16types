@@ -2729,7 +2729,7 @@ var BANNER_PATHS = {
   people: "{{ '/assets/images/theory-banners/人物分析.webp' | relative_url }}"
 };
 function headHtml(cat){
-  var banner = BANNER_PATHS[cat.key] ? '<div class="banner"><img src="'+esc(BANNER_PATHS[cat.key])+'" width="1920" height="392" alt="'+esc(cat.name)+'橫額" loading="lazy" decoding="async"></div>' : '';
+  var banner = BANNER_PATHS[cat.key] ? '<div class="banner"><img src="'+esc(BANNER_PATHS[cat.key].replace('.webp','-1400.webp'))+'" srcset="'+esc(encodeURI(decodeURI(BANNER_PATHS[cat.key])).replace('.webp','-800.webp'))+' 800w, '+esc(encodeURI(decodeURI(BANNER_PATHS[cat.key])).replace('.webp','-1400.webp'))+' 1400w" sizes="(max-width:900px) 400px, 1200px" width="1920" height="392" alt="'+esc(cat.name)+'橫額" loading="lazy" decoding="async"></div>' : '';
   return '<div class="phead"><h1>'+esc(cat.name)+'</h1><span class="en">'+esc(cat.en)+'</span></div>'+
     '<p class="lead">'+esc(cat.lead)+'</p>'+
     banner;

@@ -9,6 +9,8 @@ tags:
   - ES分析
 excerpt: "港劇《尋秦記》主角項少龍的ESTP分析。"
 cover: /assets/images/img/2026-01-25-a-step-into-the-past-1-cover-optimized-cover.webp
+cover_width: 1000
+cover_height: 1250
 cover_alt: "a step into the past 1"
 ---
 

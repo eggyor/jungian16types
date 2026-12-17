@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>正在前往新網址…</title>
+<link rel="canonical" href="{{ page.redirect.to }}">
+<meta http-equiv="refresh" content="0; url={{ page.redirect.to }}">
+<script>location.replace({{ page.redirect.to | jsonify }})</script>
+</head>
+<body>
+<p><a href="{{ page.redirect.to }}">這一頁已搬到新網址，請按這裡前往。</a></p>
+</body>
+</html>

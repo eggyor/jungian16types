@@ -11,7 +11,7 @@ sitemap: false
   {%- assign search_index_first = false -%}
 {%- endfor -%}
 {%- for page in site.pages -%}
-  {%- if page.title and page.url != '/search/' and page.path != 'search.json' and page.path contains '.html' -%}
+  {%- if page.title and page.url != '/search/' and page.url != '/404.html' and page.path != 'search.json' and page.path contains '.html' -%}
     {%- capture search_text -%}{{ page.content | strip_html | normalize_whitespace | strip }}{%- endcapture -%}
     {%- unless search_index_first -%},{%- endunless -%}
     {"title":{{ page.title | jsonify }},"url":{{ page.url | relative_url | jsonify }},"type":"頁面","content":{{ search_text | jsonify }}}

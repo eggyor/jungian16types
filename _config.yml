@@ -8,3 +8,9 @@ google_analytics_id: "G-J8QBBMC96L"
 plugins:
   - jekyll-sitemap
   - jekyll-redirect-from
+# 只供站主使用、不放上網站的檔案（GitHub 專案裡仍然看得到）
+exclude:
+  - docs
+  - templates
+  - scripts
+  - README.md

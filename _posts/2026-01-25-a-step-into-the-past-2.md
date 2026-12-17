@@ -9,6 +9,8 @@ tags:
   - ET分析
 excerpt: "港劇《尋秦記》主角嬴政/趙盤的ENTJ分析。"
 cover: /assets/images/img/2026-01-25-a-step-into-the-past-2-cover-optimized-cover.webp
+cover_width: 1000
+cover_height: 1250
 cover_alt: "a step into the past 2"
 ---
 
