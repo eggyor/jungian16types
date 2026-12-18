@@ -350,7 +350,7 @@ function psyche(g,al,ca,cb,a,b){if(al<.01)return;g.save();g.beginPath();g.arc(30
 function cross(g,av,ah,tau){line(g,[[300,PY-PR],[300,PY+PR]],C.cream,3,av*.8);var x=Math.cos(tau)*PR,y=Math.sin(tau)*PR;line(g,[[300-x,PY-y],[300+x,PY+y]],C.cream,3,ah*.8)}
 function rim(g,al,hz){g.globalAlpha=al;g.strokeStyle=C.cream;g.lineWidth=3;g.beginPath();g.arc(300,PY,PR,0,7);g.stroke();g.globalAlpha=1;g.setLineDash([3,8]);line(g,[[300-PR,PY],[300+PR,PY]],C.gold,2,hz*.9);g.setLineDash([])}
 function plate(g,s,al){if(al<.01)return;g.globalAlpha=al;g.fillStyle='#efe3bf';g.beginPath();g.roundRect(252,PY-20,96,40,8);g.fill();text(g,s,300,PY+2,25,'#26372e',al,'center',700)}
-function seatName(g,i,k,o,al){var n=POSN[i];if(i===0||i===3)text(g,n,o.x+o.r+10,o.y,20,C.cream,al,'left',700);else if(onLeft(k))text(g,n,300-PR-9,o.y,20,C.cream,al,'right',700);else text(g,n,300+PR+9,o.y,20,C.cream,al,'left',700)}
+function seatName(g,i,k,o,al,full){var n=POSN[i],x,al2,y=full?o.y-11:o.y;if(i===0||i===3){x=o.x+o.r+10;al2='left'}else if(onLeft(k)){x=300-PR-9;al2='right'}else{x=300+PR+9;al2='left'}text(g,n,x,y,20,C.cream,al,al2,700);if(full)text(g,full,x,o.y+13,17,C.cream,al*.85,al2,500)}
 function halves(g,ca,cb,a,b,al){text(g,'意識',62,52,24,C.cream,al,'center',700);text(g,ATN[a],62,83,22,rgb(ca),al,'center',700);text(g,'無意識',62,366,24,C.cream,al,'center',700);text(g,ATN[b],62,397,22,rgb(cb),al,'center',700)}
 function lean(t){return onLeft(TYPES[t].c[1][0])?T0:-T0}
 
@@ -400,8 +400,8 @@ function told(A,k){var S=A.S,f=TYPES[S.type].m.filter(function(p){return p[0]===
 make('split',{ends:[['',''],['','']],start:0,nobar:true,alt:'內傾和外傾先分開，各自同化整個意識和無意識，四個功能再逐步歸位',pair:[],
   say:function(z,A){var n=A.S.n,c=A.S.type,q=TYPES[c].c,a=c[0],b=other(a),f=q.map(function(x){return ZH[x[0]]});
     return['<b>起點：內傾和外傾還混在一起。</b>分不出意識和無意識，更談不上有哪些功能。','<b>第一步：態度先分化。</b>'+ATN[a]+'同化了整個意識，'+ATN[b]+'同化了整個無意識，替意識作出補償。功能仍然混在無意識裡，認不出來。',
-      '<b>第二步：'+f[0]+'升上意識，成為主導功能。</b>它原本在'+ATN[b]+'的無意識裡，一進入意識，就被同化成'+ATN[a]+'。','<b>第三步：'+f[3]+'被壓到最深處，成為弱勢功能。</b>它跟'+f[0]+'直接相對，一上一下。有些人的發展會停在這裡，其餘兩個功能仍未分清。',
-      '<b>第四步：'+f[1]+'也浮上意識，成為輔助功能。</b>它跟'+f[0]+'沒有直接衝突，同樣被意識同化成'+ATN[a]+'。','<b>第五步：'+f[2]+'留在無意識，成為次弱勢功能。</b>四個功能都歸位了，這就是 '+c+'：'+stack(q)+'。小寫的 i 和 e 來自它所在的意識或無意識，不是功能自己帶著的。橫著的輔助軸可以輕微浮動，不像直的那條軸般固定。'][n]},
+      '<b>第二步：'+f[0]+'升上意識，成為主導功能。</b>它一進入意識，就被同化成'+ATN[a]+'，由 '+q[0][0]+' 變成 '+q[0][0]+a.toLowerCase()+'。','<b>第三步：'+f[3]+'被壓到最深處，成為弱勢功能。</b>它跟'+f[0]+'直接相對，一上一下。有些人的發展會停在這裡，其餘兩個功能仍未分清。',
+      '<b>第四步：'+f[1]+'也浮上意識，成為輔助功能。</b>它跟'+f[0]+'沒有直接衝突，同樣被意識同化成'+ATN[a]+'，由 '+q[1][0]+' 變成 '+q[1][0]+a.toLowerCase()+'。','<b>第五步：'+f[2]+'留在無意識，成為次弱勢功能。</b>四個功能都歸位了，這就是 '+c+'：'+stack(q)+'。小寫的 i 和 e 來自它所在的意識或無意識，不是功能自己帶著的。橫著的輔助軸可以輕微浮動，不像直的那條軸般固定。'][n]},
   init:function(A){var S=A.S;S.type='ISTJ';S.n=0;S.sp=0;S.o={};S.ca=AT.I.slice();S.cb=AT.E.slice();S.tau=lean(S.type);'TFSN'.split('').forEach(function(k){S.o[k]={x:300,y:300,r:30,a:0,l:0,c:[150,150,150]}});S.d=[];
     for(var i=0;i<420;i++)S.d.push({r:Math.sqrt(Math.random()),q:Math.random()*6.28,s:i%2,w:.12+Math.random()*.25,z:5+Math.random()*13,hx:Math.random(),hy:Math.random()*2-1})},
   setup:function(A,box,button){var S=A.S;typeGrid(A,box,function(){upd()});
@@ -421,10 +421,10 @@ make('split',{ends:[['',''],['','']],start:0,nobar:true,alt:'內傾和外傾先�
     S.nl=S.nl||[0,0,0,0];var need=[2,4,5,3];
     plate(g,n>=4?S.type:S.type.replace(q[1][0],'X'),S.pu);
     q.forEach(function(f,i){var o=S.o[f[0]],on=n>=need[i],x=300+Math.cos(t*.55+i*1.57)*58,y=PY+88+Math.sin(t*.65+i*1.57)*26,r=28,p=seat(i,f[0],tau);
-      if(on){x=p[0];y=p[1];r=[48,40,36,33][i]}else if(n>=3){x=mix(300,p[0],n>=4?1:.95)+Math.sin(t*.6+i*2)*5;y=PY+(n>=4?p[1]-PY:48)+Math.cos(t*.7+i*2)*5}
-      o.x+=(x-o.x)*k;o.y+=(y-o.y)*k;o.r+=(r-o.r)*k;o.l+=((on?1:0)-o.l)*k;o.a+=((n>0?1:0)-o.a)*k;
-      o.c=mc(o.c,on?mc(i<2?S.ca:S.cb,[255,255,255],.12):[128,134,142],k);S.nl[i]+=((on?1:0)-S.nl[i])*k;
-      orb(g,o.x,o.y,o.r,o.c,o.a*mix(.6,1,o.l));text(g,'？',o.x,o.y+1,22,C.cream,(1-o.l)*o.a*.85);text(g,ZH[f[0]],o.x,o.y+1,o.r>44?25:o.r>37?22:19,'#1a222d',o.l,'center',700);seatName(g,i,f[0],o,S.nl[i])});
+      if(on&&!o.w)o.t0=t;o.w=on;if(on){x=p[0];y=p[1];r=[48,40,36,33][i];if(i<2&&t-o.t0<1.1&&A.dt<.2){y=PY+70;x=mix(300,p[0],.5)}}else if(n>=3){x=mix(300,p[0],n>=4?1:.95)+Math.sin(t*.6+i*2)*5;y=PY+(n>=4?p[1]-PY:48)+Math.cos(t*.7+i*2)*5}
+      o.x+=(x-o.x)*k;o.y+=(y-o.y)*k;o.r+=(r-o.r)*k;o.l+=((on?1:0)-o.l)*(1-Math.exp(-A.dt*9));o.a+=((n>0?1:0)-o.a)*k;
+      o.c=mc(o.c,on?mc(o.y<PY?S.ca:i<2?[150,150,150]:S.cb,[255,255,255],.12):[128,134,142],k);S.nl[i]+=((on?1:0)-S.nl[i])*k;
+      orb(g,o.x,o.y,o.r,o.c,o.a*mix(.6,1,o.l));text(g,'？',o.x,o.y+1,22,C.cream,(1-o.l)*o.a*.85);var ad=o.y<PY?a:i<2?'':b;text(g,f[0]+ad.toLowerCase(),o.x,o.y+1,o.r>44?30:o.r>37?27:24,'#1a222d',o.l,'center',700);seatName(g,i,f[0],o,S.nl[i],(ATN[ad]||'')+ZH[f[0]])});
     for(var s=0;s<6;s++){g.globalAlpha=s<=n?1:.3;g.fillStyle=C.gold;g.beginPath();g.arc(300+(s-2.5)*22,424,s===n?6:4,0,7);g.fill()}g.globalAlpha=1;
   }});
 })();
