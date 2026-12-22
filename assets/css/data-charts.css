@@ -1,0 +1,56 @@
+/* 數據文章用的長條圖、比例條和數字卡。文章 Front Matter 設 charts: true 才載入。 */
+.dc{--dc-bar:#9aa89c;--dc-t:#4d6854;--dc-ni:#c99a3a;--dc-ni-text:#7a5c1e;--dc-muted:var(--cj-muted);--dc-card:var(--cj-paper-light);margin:22px 0 30px}
+.dc *{box-sizing:border-box}
+.dc-title{margin:0 0 4px;font-size:17px;font-weight:700;color:var(--cj-green-deep)}
+.dc-sub{margin:0 0 16px;color:var(--dc-muted);font-size:15px}
+.dc-bars{list-style:none!important;margin:0!important;padding:0!important}
+.dc-bars li{display:grid;grid-template-columns:minmax(10em,16em) minmax(0,1fr);gap:2px 16px;align-items:center;margin:0 0 10px!important;padding:0}
+.dc-bars li::before{display:none!important}
+.dc-lab{line-height:1.35}
+.dc-lab b{font-weight:700}
+.dc-lab small{display:block;color:var(--dc-muted);font-size:13.5px}
+.dc-track{display:flex;align-items:center;gap:10px;min-width:0}
+.dc-track i{display:block;flex:0 0 auto;width:calc(var(--w) * .8);min-width:6px;height:20px;border-radius:3px;background:var(--dc-bar)}
+.dc-track span{flex:0 0 auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dc-track em{font-style:normal;color:var(--dc-muted);font-size:14px}
+.dc-bars .is-t i{background:var(--dc-t)}
+.dc-bars .is-ni i{background:var(--dc-ni)}
+.dc-bars .is-ni .dc-lab b,.dc-bars .is-ni span{color:var(--dc-ni-text);font-weight:700}
+.dc-bars .is-t span{font-weight:700}
+.dc-note{margin:14px 0 0;padding:10px 14px;border-left:3px solid var(--cj-gold);background:var(--dc-card);font-weight:700}
+.dc-stack-row{margin:0 0 16px}
+.dc-stack-row p{margin:0 0 6px!important;font-weight:700}
+.dc-stack{display:flex;gap:2px;height:38px;border-radius:4px;overflow:hidden}
+.dc-stack span{flex:var(--n) 1 0;min-width:0;display:flex;align-items:center;justify-content:center;background:var(--dc-bar);color:#fff;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden}
+.dc-stack .is-t{background:var(--dc-t)}
+.dc-stack .is-ni{background:var(--dc-ni);color:#2b2108}
+.dc-cap{margin:6px 0 0!important;font-size:14px;color:var(--dc-muted);font-weight:400!important}
+.dc-cap b{color:var(--dc-t)}
+.dc-cap b.is-ni{color:var(--dc-ni-text)}
+.dc-legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:4px 0 0;padding:0;list-style:none!important;font-size:14px;color:var(--dc-muted)}
+.dc-legend li{margin:0!important;padding:0}
+.dc-legend li::before{display:none!important}
+.dc-legend i{display:inline-block;width:12px;height:12px;margin-right:6px;border-radius:2px;vertical-align:-1px;background:var(--dc-bar)}
+.dc-legend .is-t i{background:var(--dc-t)}
+.dc-legend .is-ni i{background:var(--dc-ni)}
+.dc-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.dc-card{padding:14px 16px;border:1px solid var(--cj-line);border-radius:6px;background:var(--dc-card)}
+.dc-card b{display:block;font-size:34px;line-height:1.15;color:var(--cj-green-deep);font-variant-numeric:tabular-nums}
+.dc-card.is-ni b{color:var(--dc-ni-text)}
+.dc-card span{display:block;margin-top:4px;font-size:15px;line-height:1.45}
+.article-body details.dc-more{margin:14px 0;border:1px solid var(--cj-line);border-radius:6px;background:var(--dc-card)}
+.article-body details.dc-more>summary{padding:12px 16px;cursor:pointer;font-weight:700;color:var(--cj-green-deep)}
+.article-body details.dc-more>div{padding:0 16px 6px}
+.article-body details.dc-more table{display:block;overflow-x:auto;font-size:15px}
+@media(max-width:600px){
+  .dc-bars li{grid-template-columns:minmax(0,1fr);margin-bottom:14px!important}
+  .dc-lab small{display:inline;margin-left:6px}
+  .dc-stack span{font-size:12.5px}
+  .dc-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .dc-card{padding:12px}
+  .dc-card b{font-size:26px}
+}
+html[data-theme="night"] .dc{--dc-bar:#5d6b80;--dc-t:#6f9a7c;--dc-ni:#e2bd63;--dc-ni-text:#e7c96f;--dc-muted:#9aa6b8;--dc-card:rgba(255,255,255,.04)}
+html[data-theme="night"] :is(.dc-title,.dc-card b,.article-body details.dc-more>summary){color:#e7c96f!important}
+html[data-theme="night"] .dc-card.is-ni b{color:#e7c96f!important}
+html[data-theme="night"] :is(.dc-card,.article-body details.dc-more){border-color:#334055}
