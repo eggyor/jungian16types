@@ -1,0 +1,114 @@
+# 〈從榮格八維過渡到經典榮格〉的全部文字。改這裡就好，不用動程式。
+#
+# types：每個八維類型常見的認同理由。
+#   text 理由（按鈕上的字）
+#   to   指向的經典榮格類型。兩個字母（IT）代表只知道主導；三個字母（ITN）代表連輔助也知道。
+#        可以多於一個；留空 [] 代表無從判斷。
+#   say  選了之後顯示的解釋。url 是延伸閱讀，可以不寫。
+# same：較少誤判、主導功能大致相通的八維類型，直接對應一個類型。
+# note：顯示在理由上方的一句話，可以不寫。
+
+types:
+  INTJ:
+    reasons:
+      - { text: "喜歡研究事物的理型、拆解底層邏輯", to: ["IT"], say: "較有可能是 IT，喜歡先驗觀念。" }
+      - { text: "不喜歡不思考的人", to: [], say: "無從判斷，任何類型都可以這樣。" }
+      - { text: "做事有遠見、會規劃", to: ["ET", "IT"], say: "ET 和 IT 都有可能，工具理性較接近邏輯主導。" }
+      - { text: "喜歡講事實，做事講求實務", to: ["ET"], say: "可能是 ET，外傾態度追求實證，會回到實際情境。" }
+      - { text: "覺得自己能看穿本質", to: [], say: "無從判斷，每個類型都會覺得自己看到的是本質。", url: "/postmodern-anti-essentialism-ni/" }
+      - { text: "有大局觀", to: ["ET"], say: "可能是 ET，外傾態度更容易觀察和掌握現實。" }
+      - { text: "單純喜歡觀察意象", to: ["INT"], say: "可能是 INT，以直覺為主導。" }
+      - { text: "會冷靜理性地觀察情感變化", to: ["IF"], say: "可能是 IF，情感也是理性功能。", url: "/post-2171.html" }
+      - { text: "很難信任別人，內心敏感", to: ["IF"], say: "可能是 IF。" }
+  INFJ:
+    reasons:
+      - { text: "覺得自己很會觀察人心", to: ["IF"], say: "可能是 IF 對他人動機的猜測，或是過度心智化。" }
+      - { text: "看破不說破", to: ["IT", "IF", "IS", "IN"], say: "內傾類型的共同特徵，對外界保持警惕。" }
+      - { text: "高敏感，心思細膩", to: ["IT", "IF", "IS", "IN"], say: "內傾類型的共同特徵，對外在客體防備或不適應。" }
+      - { text: "覺得自己能看穿本質", to: [], say: "無從判斷，每個類型都會覺得自己看到的是本質。", url: "/postmodern-anti-essentialism-ni/" }
+      - { text: "總是負責照顧別人", to: ["IF", "EF"], say: "IF 或 EF，情感主導的共同特徵。" }
+      - { text: "喜歡用理性的理論解釋情感", to: ["IT", "IF"], say: "可能是 IT 或 IF。" }
+      - { text: "喜歡追隨情感變化的意象", to: ["INF"], say: "可能是 INF，以直覺為主導、情感為輔助。" }
+  ENTP:
+    reasons:
+      - { text: "喜歡詭辯", to: ["ETN", "ENT"], say: "ETN 或 ENT 都有可能。" }
+      - { text: "喜歡反抗傳統，或對抗社會不公", to: ["EFN"], say: "較大可能是 EFN。" }
+      - { text: "什麼都追求其他可能", to: ["EN"], say: "可能是 EN。" }
+      - { text: "喜歡嘗試用新的方式做事", to: ["EN", "ETN", "EFN"], say: "EN、ETN 或 EFN 都有可能。" }
+  INTP:
+    reasons:
+      - { text: "怕累怕麻煩", to: ["IS"], say: "可能是 IS，怕被外界客體干擾內在平衡。" }
+      - { text: "什麼邏輯都保留可能性", to: ["EF", "IF"], say: "這代表邏輯較弱，更有可能是情感主導，尤其是 EF。" }
+      - { text: "喜歡拿不同的邏輯理論做實驗", to: ["ENT"], say: "較有可能是 ENT。" }
+      - { text: "喜歡觀測理型和原型", to: ["IT", "INT"], say: "可能是 IT 或 INT。" }
+      - { text: "喜歡追求客觀真理", to: ["ET", "IT"], say: "可能是 ET 或 IT。" }
+      - { text: "喜歡漂亮、有意境的景物，例如天空", to: ["ES", "IS", "EN", "IN"], say: "非理性類型（S 或 N 主導）都有可能。" }
+  INFP:
+    reasons:
+      - { text: "高敏感，容易被外界影響", to: ["ES", "IS", "EN", "IN"], say: "更可能是 S 或 N 主導，情感是被動的。", url: "/post-2157.html" }
+      - { text: "忠於自己的慾望", to: [], say: "無從判斷，所有類型都忠於自己的慾望。", url: "/post-2215.html" }
+      - { text: "很自我、很獨立", to: [], say: "無從判斷，所有類型都可以很自我、很獨立。", url: "/post-2215.html" }
+      - { text: "喜歡漂亮、有意境的景物，例如天空", to: ["ES", "IS", "EN", "IN"], say: "非理性類型（S 或 N 主導）都有可能。" }
+      - { text: "有非常忠實的人文價值觀", to: ["EF", "IF"], say: "EF 或 IF，情感主導。" }
+      - { text: "很容易被別人的故事感動", to: ["EF"], say: "可能是 EF，較傾向適應外在客體的情感。" }
+      - { text: "守護內心的理念，接近頑固", to: ["IF"], say: "可能是 IF。" }
+      - { text: "很感性，感受力很強", to: ["IS", "ES"], say: "可能是 IS 或 ES。", url: "/post-2157.html" }
+  ISTP:
+    reasons:
+      - { text: "不喜歡與人交流，更喜歡研究工具", to: ["ES", "IS"], say: "可能是 ES 或 IS。" }
+      - { text: "喜歡拍照、運動等休閒活動", to: ["ES", "IS"], say: "可能是 ES 或 IS。" }
+      - { text: "喜歡搞懂事物的操作原理", to: ["ETS", "ITS"], say: "可能是 ETS 或 ITS。" }
+      - { text: "喜歡高強度的刺激活動", to: ["ES"], say: "可能是 ES。" }
+      - { text: "喜歡緩慢感受生活的細節", to: ["IS"], say: "可能是 IS。" }
+  ISTJ:
+    reasons:
+      - { text: "喜歡按照傳統或規則做事", to: ["ITS", "IFS"], say: "可能是 ITS 或 IFS。", url: "/post-3361.html" }
+      - { text: "喜歡循序漸進", to: ["ITS", "IST"], say: "可能是 ITS 或 IST。" }
+      - { text: "不適應外界迅速變化", to: ["IS", "ITS"], say: "可能是 IS 或 ITS。" }
+      - { text: "做事吹毛求疵，重視精確度", to: ["ITS"], say: "可能是 ITS。" }
+      - { text: "喜歡追求客觀真理", to: ["ET", "IT"], say: "可能是 ET 或 IT。" }
+      - { text: "喜歡追求統一的做事標準", to: ["ET"], say: "可能是 ET。" }
+  ISFP:
+    reasons:
+      - { text: "很容易隨著外界變化", to: ["ES"], say: "可能是 ES。" }
+      - { text: "外界公認很有品味", to: ["ES", "EF"], say: "可能是 ES 或 EF。" }
+      - { text: "很會潮流穿搭", to: ["EN", "EF"], say: "可能是 EN 或 EF。" }
+      - { text: "喜歡製作手工或拍照", to: ["IS", "IFS"], say: "可能是 IS 或 IFS。" }
+      - { text: "喜歡觀賞藝術", to: [], say: "無從判斷，任何類型都可以喜歡藝術。" }
+  ISFJ:
+    reasons:
+      - { text: "價值觀很傳統", to: ["EFS", "IFS"], say: "可能是 EFS 或 IFS。", url: "/post-3361.html" }
+      - { text: "不喜歡外界無禮打擾", to: [], say: "無從判斷，任何類型都可以這樣。" }
+      - { text: "不適應外界迅速變化", to: ["ISF", "IFS"], say: "可能是 ISF 或 IFS。" }
+  ENFP:
+    reasons:
+      - { text: "想讓身邊的人都開心", to: ["EF"], say: "可能是 EF。" }
+      - { text: "喜歡追逐新潮或可能性", to: ["EN"], say: "可能是 EN。" }
+      - { text: "只喜歡觀察，不喜歡參與", to: ["EN", "IN"], say: "EN 或 IN 都有可能。" }
+
+  ENTJ: { same: "ETN" }
+  ENFJ: { same: "EFN" }
+  ESTJ: { same: "ETS" }
+  ESFJ: { same: "EFS" }
+  ESTP: { same: "EST" }
+  ESFP: { same: "ESF" }
+
+# 術語對照表
+terms:
+  - { name: "功能", old: "八種獨立的能力，可以逐項打分", jung: "四種功能，是慾望（力比多）流動的方向", diff: "不是你擅長什麼，而是什麼在驅使你", url: "/metaphor-libido-functions/" }
+  - { name: "內傾、外傾", old: "每個功能後面的小標籤", jung: "整個意識的態度：注意力放在內在客體還是外在客體", diff: "先有態度，功能才染上內傾或外傾", url: "/jungian-eight-functions-test-results/" }
+  - { name: "J 和 P", old: "看外傾的功能是判斷還是接收", jung: "看主導功能是理性（T、F）還是非理性（S、N）", diff: "內傾類型的 J 和 P 剛好對調", url: "/post-2108.html" }
+  - { name: "輔助功能", old: "態度與主導相反，用來平衡主導", jung: "協助主導達成目標的功能。榮格沒有寫明它的態度，本站推論與主導相同", diff: "是工具，不是平衡", url: "/post-3290.html" }
+  - { name: "平衡", old: "靠輔助功能，或者發展更多功能", jung: "由整個無意識補償意識的偏向", diff: "負責平衡的是無意識", url: "/post-1929.html" }
+  - { name: "陰面", old: "另外四個功能", jung: "無意識，也就是次弱勢和弱勢功能所在的地方", diff: "沒有額外的四個功能", url: "/post-2108.html" }
+
+# 功能定義對照表
+functions:
+  - { fn: "Te", old: "效率、管理、執行力", jung: "以公認的事實，建立人人適用的邏輯準則", diff: "重點是準則是否客觀，不是快", url: "/post-1638.html" }
+  - { fn: "Ti", old: "愛分析、想很多", jung: "建立對自己而言自洽的邏輯框架", diff: "重點是框架有沒有矛盾，不是想得多", url: "/post-1693.html" }
+  - { fn: "Fe", old: "會照顧人、討好、合群", jung: "以群體共通的價值，建立倫理秩序", diff: "是在判斷價值，不是怕衝突", url: "/post-1657.html" }
+  - { fn: "Fi", old: "情緒豐富、忠於自己", jung: "守護內在一致的價值原則", diff: "是穩定的理性判斷，不是情緒", url: "/post-1705.html" }
+  - { fn: "Se", old: "衝動、享樂、活在當下", jung: "感知外在事物的現實面貌，並與它互動", diff: "重點是事物的實感，不是放縱", url: "/post-1669.html" }
+  - { fn: "Si", old: "記性好、守傳統、重習慣", jung: "感知事物在心中留下的主觀體感印象", diff: "是印象，不是規矩；守規矩屬於理性功能", url: "/post-1717.html" }
+  - { fn: "Ne", old: "點子多、腦洞大", jung: "感知外在事物激發的潛能和可能", diff: "靈感由外在事物引發，不是憑空想像", url: "/post-1681.html" }
+  - { fn: "Ni", old: "預測未來、看透本質", jung: "感知內在意象和它變幻的向性", diff: "榮格提過它能預見可能，但那是看見意象，不是推算", url: "/post-1729.html" }

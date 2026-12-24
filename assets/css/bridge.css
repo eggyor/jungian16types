@@ -1,0 +1,52 @@
+/* 〈從榮格八維過渡到經典榮格〉的互動區和對照表。顏色沿用 site-theme.css，夜間模式在最後。 */
+.br,.br-table{--head:#354f3d;--goldt:#7a5c1e;--on:#354f3d;--ont:#fcfaf5}
+.br{margin:20px 0 34px}
+.br *{box-sizing:border-box}
+.br [hidden]{display:none!important}
+.br .br-step{padding:4px 0 22px}
+.br .br-step h3{margin:0 0 10px;font-size:20px;line-height:1.5;color:var(--head)}
+.br h3:focus{outline:none}
+.br .br-hint{margin:0 0 12px;font-size:16px;color:var(--cj-muted)}
+.br button{font:inherit;line-height:1.45;color:var(--head);cursor:pointer;touch-action:manipulation}
+.br :is(.br-types,.br-why) button{min-height:46px;border:1px solid var(--cj-line);border-radius:4px;background:var(--cj-paper-light)}
+.br :is(.br-types,.br-why) button:hover{border-color:var(--cj-gold)}
+.br :is(.br-types,.br-why) button[aria-pressed=true]{border-color:var(--on);background:var(--on);color:var(--ont)}
+.br button:focus-visible{outline:3px solid var(--cj-gold)!important;outline-offset:3px}
+.br .br-types{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.br .br-types button{padding:4px 0;font-size:16px;font-weight:600}
+.br .br-why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.br .br-why button{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;font-size:16px;text-align:left}
+.br .br-out{padding:20px 0 4px;border-top:2px solid var(--cj-gold)}
+.br .br-fn small{margin-left:10px;font-size:15px;font-weight:400;color:var(--cj-muted)}
+.br .br-out ul{margin:0 0 18px;padding-left:1.2em}
+.br .br-fn{padding:16px 0;border-top:1px solid var(--cj-line)}
+.br .br-fn h4{margin:0 0 4px;font-size:18px;color:var(--head)}
+.br .br-fn p{margin:0 0 8px}
+.br .br-fn dl{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 14px;margin:0 0 10px}
+.br .br-fn dt{font-weight:700;color:var(--goldt)}
+.br .br-fn dd{margin:0}
+.br .br-note{padding-top:14px;border-top:1px solid var(--cj-line);font-size:16px;color:var(--cj-muted)}
+@media(max-width:620px){.br .br-types{grid-template-columns:repeat(4,minmax(0,1fr))}.br .br-why{grid-template-columns:minmax(0,1fr)}.br .br-fn dl{grid-template-columns:minmax(0,1fr);gap:0}.br .br-fn dd{margin-bottom:8px}}
+
+.article-body .br-table{display:table;width:100%;margin:16px 0 30px;font-size:16px;line-height:1.6}
+.article-body .br-table :is(th,td){padding:10px 12px;border-width:0 0 1px;text-align:left;vertical-align:top}
+.article-body .br-table thead th{background:var(--cj-green-soft);white-space:nowrap}
+.article-body .br-table tbody th{min-width:5.6em}
+.article-body .br-table small{display:block;font-size:14px;font-weight:400}
+.article-body .br-table .br-diff{font-weight:600;color:var(--goldt)}
+@media(max-width:620px){
+.article-body .br-table,.article-body .br-table :is(tbody,tr,th,td){display:block;width:100%}
+.article-body .br-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.article-body .br-table tr{padding:12px 0;border-bottom:1px solid var(--cj-line)}
+.article-body .br-table :is(th,td){padding:2px 0;border:0}
+.article-body .br-table tbody th{font-size:18px}
+.article-body .br-table small{display:inline;margin-left:8px}
+.article-body .br-table td{display:grid;grid-template-columns:3.2em minmax(0,1fr)}
+.article-body .br-table td::before{content:attr(data-l);font-weight:400;color:var(--cj-muted)}
+}
+html[data-theme="night"] :is(.br,.br-table){--head:#e7c96f;--goldt:#e2bd63;--on:#29466e;--ont:#f1d486}
+html[data-theme="night"] .br :is(.br-types,.br-why) button{color:var(--cj-ink)}
+html[data-theme="night"] .br :is(.br-types,.br-why) button[aria-pressed=true]{color:var(--ont)}
+html[data-theme="night"] .article-body .br :is(.br-hint,.br-note){color:var(--cj-muted)!important}
+html[data-theme="night"] .article-body .br-table thead th{background:#18263d}
+html[data-theme="night"] .article-body .br-table .br-diff{color:var(--goldt)!important}

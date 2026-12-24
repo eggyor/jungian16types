@@ -85,6 +85,7 @@ types:
 
 # 由 MBTI、八維或 16p 過來
 mbti:
+  - { url: "/eight-functions-to-classical-jung/", title: "從榮格八維過渡到經典榮格", note: "由你認同八維類型的理由，找出可能的類型" }
   - { url: "/jungian-eight-functions-test-results/", title: "榮格八維測驗結果怎麼看？", note: "雙內傾、I 和 E 同分、全功能高分" }
   - { url: "/post-2094.html", title: "經典榮格跟 MBTI／16p 互通嗎？", note: "最短的答案：不互通，以及原因" }
   - { url: "/post-2108.html", title: "經典榮格 vs MBTI／榮格八維", note: "功能疊和 J、P 命名差在哪裡" }

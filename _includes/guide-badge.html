@@ -1,3 +1,3 @@
 {%- comment -%} 導覽頁的「可互動」標記。文章開頭有 metaphor: true 或 axis: true 就會自動出現。參數：url {%- endcomment -%}
 {%- assign badge_post = site.posts | where: "url", include.url | first -%}
-{%- if badge_post.metaphor or badge_post.axis -%}&ensp;<em class="gd-live">可互動</em>{%- endif -%}
+{%- if badge_post.metaphor or badge_post.axis or badge_post.bridge -%}&ensp;<em class="gd-live">可互動</em>{%- endif -%}

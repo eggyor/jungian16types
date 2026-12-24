@@ -1,0 +1,5 @@
+{% assign rows = site.data.bridge[include.rows] %}<table class="br-table">
+<thead><tr><th scope="col">{{ include.head }}</th><th scope="col">八維常見的說法</th><th scope="col">經典榮格</th><th scope="col">主要差別</th></tr></thead>
+<tbody>{% for row in rows %}{% if row.fn %}{% assign info = site.data.guide.types | where: "fn", row.fn | first %}{% endif %}
+<tr><th scope="row"><a href="{{ row.url | relative_url }}">{% if row.fn %}{{ row.fn }}<small>{{ info.name }}</small>{% else %}{{ row.name }}{% endif %}</a></th><td data-l="八維">{{ row.old }}</td><td data-l="榮格">{{ row.jung }}</td><td data-l="差別" class="br-diff">{{ row.diff }}</td></tr>{% endfor %}
+</tbody></table>
