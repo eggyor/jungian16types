@@ -72,13 +72,17 @@ html[data-theme=night] #dict.day{--bg:#1c2b45;--pan:#18263d}
 .lkd.d3 #net :is(.hub.fn,.eh,.ob){cursor:grab;touch-action:pan-y}
 .lkd #rs{background:var(--cj-gold);border-color:var(--cj-gold);color:#fff;font-weight:700}html[data-theme=night] .lkd #rs{color:#1b1608}
 #abt{border-top:1px solid var(--line);margin-top:20px;font-size:15px;line-height:1.75;color:var(--mute)}#abt summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--ink);font-weight:600}#abt summary::before{content:"＋";margin-right:8px;color:var(--S)}#abt[open] summary::before{content:"－"}#abt p+p{margin-top:8px}#abt a{color:inherit;text-decoration-color:var(--cj-gold);text-underline-offset:4px}
-/* 電腦版：整頁剛好一屏，只有右側說明欄自己捲動 */
+/* 右側說明欄的滾動條：平常隱形，滑鼠移過去才浮現一條半透明的細條 */
+@property --sb{syntax:"<color>";inherits:true;initial-value:transparent}
+#pan{--sb:transparent;transition:--sb .25s}#pan:is(:hover,:focus-visible,:focus-within){--sb:color-mix(in srgb,var(--ink) 38%,transparent)}
+#pan::-webkit-scrollbar{width:12px;background:transparent}#pan::-webkit-scrollbar-button{display:none;width:0;height:0}#pan::-webkit-scrollbar-track,#pan::-webkit-scrollbar-corner{background:transparent}
+#pan::-webkit-scrollbar-thumb{min-height:40px;border:3px solid transparent;border-radius:6px;background:var(--sb) padding-box}
+@supports not selector(::-webkit-scrollbar){#pan{scrollbar-width:thin;scrollbar-color:var(--sb) transparent}}
+/* 電腦版：頁首加工房剛好一屏，往下捲才是頁尾；--hd 是頁首高度，由 alchemy-advanced.html 量出 */
 @media(min-width:960px) and (min-height:560px){
- html:has(.adv),body:has(.adv){height:100%;overflow:hidden}
- body:has(.adv){display:flex;flex-direction:column;min-height:0;height:100dvh}
- body:has(.adv)>.site-header{flex:none;width:100%}body:has(.adv)>:is(.site-footer,.back-to-top){display:none!important}
+ body:has(.adv)>.back-to-top{display:none!important}
  .adv,.adv-head{--w:1440px}#dict,.adv-head{max-width:1440px!important}
- .adv{flex:1;min-height:0;display:flex;flex-direction:column;padding:12px 0 16px}
+ .adv{height:calc(100dvh - var(--hd,105px));min-height:440px;display:flex;flex-direction:column;padding:12px 0 16px}
  .adv-head{width:100%;margin-bottom:10px;flex-wrap:nowrap}.adv-head h1{font-size:28px;white-space:nowrap}.adv-head p{font-size:15px;line-height:1.5}
  #dict{flex:1;min-height:0;grid-template-rows:auto minmax(0,1fr)}#net,#pan{min-height:0}.bar{padding:8px 16px 6px}
 }
