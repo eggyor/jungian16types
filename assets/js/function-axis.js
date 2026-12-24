@@ -399,7 +399,7 @@ function told(A,k){var S=A.S,f=TYPES[S.type].m.filter(function(p){return p[0]===
 /* ================= 意識與功能的分化 ================= */
 make('split',{ends:[['',''],['','']],start:0,nobar:true,alt:'內傾和外傾先分開，各自同化整個意識和無意識，四個功能再逐步歸位',pair:[],
   say:function(z,A){var n=A.S.n,c=A.S.type,q=TYPES[c].c,a=c[0],b=other(a),f=q.map(function(x){return ZH[x[0]]});
-    return['<b>起點：內傾和外傾還混在一起。</b>分不出意識和無意識，更談不上有哪些功能。','<b>第一步：態度先分化。</b>'+ATN[a]+'同化了整個意識，'+ATN[b]+'同化了整個無意識，替意識作出補償。功能仍然混在無意識裡，認不出來。',
+    return['<b>起點：內傾和外傾還混在一起。</b>分不出意識和無意識，更談不上有哪些功能。','<b>第一步：態度先分化。</b>'+ATN[a]+'同化了整個意識，'+ATN[b]+'同化了整個無意識，替意識作出補償。功能仍然是一片混沌，介乎意識與無意識之間，認不出來。',
       '<b>第二步：'+f[0]+'升上意識，成為主導功能。</b>它一進入意識，就被同化成'+ATN[a]+'，由 '+q[0][0]+' 變成 '+q[0][0]+a.toLowerCase()+'。','<b>第三步：'+f[3]+'被壓到最深處，成為弱勢功能。</b>它跟'+f[0]+'直接相對，一上一下。有些人的發展會停在這裡，其餘兩個功能仍未分清。',
       '<b>第四步：'+f[1]+'也浮上意識，成為輔助功能。</b>它跟'+f[0]+'沒有直接衝突，同樣被意識同化成'+ATN[a]+'，由 '+q[1][0]+' 變成 '+q[1][0]+a.toLowerCase()+'。','<b>第五步：'+f[2]+'留在無意識，成為次弱勢功能。</b>四個功能都歸位了，這就是 '+c+'：'+stack(q)+'。小寫的 i 和 e 來自它所在的意識或無意識，不是功能自己帶著的。橫著的輔助軸可以輕微浮動，不像直的那條軸般固定。'][n]},
   init:function(A){var S=A.S;S.type='ISTJ';S.n=0;S.sp=0;S.o={};S.ca=AT.I.slice();S.cb=AT.E.slice();S.tau=lean(S.type);'TFSN'.split('').forEach(function(k){S.o[k]={x:300,y:300,r:30,a:0,l:0,c:[150,150,150]}});S.d=[];
@@ -420,8 +420,8 @@ make('split',{ends:[['',''],['','']],start:0,nobar:true,alt:'內傾和外傾先�
     rim(g,1,fl);cross(g,S.pu,S.pv,tau);halves(g,S.ca,S.cb,a,b,fl);
     S.nl=S.nl||[0,0,0,0];var need=[2,4,5,3];
     plate(g,n>=4?S.type:S.type.replace(q[1][0],'X'),S.pu);
-    q.forEach(function(f,i){var o=S.o[f[0]],on=n>=need[i],x=300+Math.cos(t*.55+i*1.57)*58,y=PY+88+Math.sin(t*.65+i*1.57)*26,r=28,p=seat(i,f[0],tau);
-      if(on&&!o.w)o.t0=t;o.w=on;if(on){x=p[0];y=p[1];r=[48,40,36,33][i];if(i<2&&t-o.t0<1.1&&A.dt<.2){y=PY+70;x=mix(300,p[0],.5)}}else if(n>=3){x=mix(300,p[0],n>=4?1:.95)+Math.sin(t*.6+i*2)*5;y=PY+(n>=4?p[1]-PY:48)+Math.cos(t*.7+i*2)*5}
+    q.forEach(function(f,i){var o=S.o[f[0]],on=n>=need[i],x=300+Math.cos(t*.55+i*1.57)*84,y=PY+Math.sin(t*.65+i*1.57)*34,r=28,p=seat(i,f[0],tau);
+      if(on&&!o.w)o.t0=t;o.w=on;if(on){x=p[0];y=p[1];r=[48,40,36,33][i];if(i<2&&t-o.t0<1.1&&A.dt<.2){y=PY;x=mix(300,p[0],.5)}}else if(n>=3){x=mix(300,p[0],n>=4?1:.95)+Math.sin(t*.6+i*2)*5;y=PY+(n>=4?p[1]-PY:0)+Math.cos(t*.7+i*2)*5}
       o.x+=(x-o.x)*k;o.y+=(y-o.y)*k;o.r+=(r-o.r)*k;o.l+=((on?1:0)-o.l)*(1-Math.exp(-A.dt*9));o.a+=((n>0?1:0)-o.a)*k;
       o.c=mc(o.c,on?mc(o.y<PY?S.ca:i<2?[150,150,150]:S.cb,[255,255,255],.12):[128,134,142],k);S.nl[i]+=((on?1:0)-S.nl[i])*k;
       orb(g,o.x,o.y,o.r,o.c,o.a*mix(.6,1,o.l));text(g,'？',o.x,o.y+1,22,C.cream,(1-o.l)*o.a*.85);var ad=o.y<PY?a:i<2?'':b;text(g,f[0]+ad.toLowerCase(),o.x,o.y+1,o.r>44?30:o.r>37?27:24,'#1a222d',o.l,'center',700);seatName(g,i,f[0],o,S.nl[i],(ATN[ad]||'')+ZH[f[0]])});
