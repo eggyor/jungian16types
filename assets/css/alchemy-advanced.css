@@ -57,7 +57,7 @@ html[data-theme=night] #dict.day{--bg:#1c2b45;--pan:#18263d}
 .sg{display:flex;border:1px solid var(--cj-gold)}.sg[hidden]{display:none}.sg button{min-height:44px;padding:0 14px;border:0;background:none;font-size:15px;font-weight:600}.sg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 #q{flex:0 1 300px}
 #tp,#un,#rs{min-height:44px;font:inherit;font-size:15px;color:inherit;background:var(--pan);border:1px solid var(--line);padding:0 13px;border-radius:0}#tp{max-width:15em}#tp option,#tp optgroup{color:#26372e;background:#fcfaf5}#un:disabled,#rs:disabled{opacity:.45;cursor:default}
-#hint{position:absolute;left:18px;top:14px;max-width:min(25em,62%);font-size:16px;line-height:1.6;pointer-events:none;padding:8px 14px;border-left:3px solid var(--cj-gold);background:color-mix(in srgb,var(--pan) 88%,transparent)}#hint[hidden]{display:none}#hint>b:first-child{margin-right:.6em}#hint.wa{border-color:var(--op)}
+#hint{position:absolute;left:18px;top:14px;max-width:min(25em,62%);font-size:16px;line-height:1.6;pointer-events:none;padding:8px 14px;border-left:3px solid var(--cj-gold);background:color-mix(in srgb,var(--pan) 88%,transparent)}#hint[hidden]{display:none}#hint:not(.wa)>b:first-child{margin-right:.6em}#hint.wa{border-color:var(--op)}
 #net .eh{width:54px;height:54px;border-radius:50%;cursor:crosshair;z-index:3}#net .ob{cursor:crosshair}#net .hub.fn{cursor:ns-resize}.d3 #net .hub.fn,.d3 #net .eh,.d3 #net .ob{touch-action:none}
 .st{margin:10px 0 12px;padding:0;list-style:none;counter-reset:n}.st li{counter-increment:n;position:relative;padding:8px 0 8px 40px;border-bottom:1px solid var(--line)}.st li::before{content:counter(n);position:absolute;left:0;top:11px;width:27px;height:27px;border:1px solid var(--cj-gold);border-radius:50%;text-align:center;line-height:25px;font-weight:700}.st b{display:block}.bar{gap:10px 18px}
 .hub span{position:absolute;left:50%;top:100%;transform:translate(-50%,1px) scale(var(--k,1));transform-origin:50% 0;font-size:13px;font-weight:600;line-height:1.3;white-space:nowrap;color:var(--ink);text-shadow:0 0 5px var(--bg),0 0 5px var(--bg),0 0 3px var(--bg)}
@@ -68,6 +68,8 @@ html[data-theme=night] #dict.day{--bg:#1c2b45;--pan:#18263d}
 .sm .wd.mi{font-size:16px;min-height:30px}.sm .wd.mi small,.sm .zw small span{display:none}.sm .wd{font-size:20px}
 @media(max-width:600px){.ob small{display:none!important}.se{max-width:104px}#hint{left:10px;top:8px;max-width:64%;font-size:15px;padding:6px 10px}.gp{width:100%}#tp{flex:1 1 0;min-width:0}#un,#rs{flex:none}#lay{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}#lay button{flex:none;padding:0 11px}.gp>span{min-width:2.2em}.sg button{padding:0 12px}#q{flex:1 1 100%}.bar{gap:8px 14px}}
 
+/* 第 3 步：主導和弱勢固定，拖它們只會轉動 */
+.d3 #net .hub.fn.fx{cursor:grab;touch-action:pan-y}
 /* 完成後鎖定位置：拖哪裡都只會轉動 */
 .lkd.d3 #net :is(.hub.fn,.eh,.ob){cursor:grab;touch-action:pan-y}
 .lkd #rs{background:var(--cj-gold);border-color:var(--cj-gold);color:#fff;font-weight:700}html[data-theme=night] .lkd #rs{color:#1b1608}

@@ -234,7 +234,7 @@ const draw=()=>{const r=devicePixelRatio||1;cx.setTransform(r,0,0,r,0,0);cx.clea
   const y=h.y-r0-9-(still.matches?3:w*7);cx.globalAlpha=.95*(1-w*.6);cx.lineWidth=2.6;cx.beginPath();cx.moveTo(h.x-6,y);cx.lineTo(h.x,y-6);cx.lineTo(h.x+6,y);cx.stroke()})}
  if(lk){const c=lk.from=='ego'?col.E:col.I,a=lk.from=='ego'?G.ego:G.obj,b=lk.p;path([a,b],c,5,.95);head(a,b,c,1,17)}
  if(sel){const c=sel=='ego'?G.ego:G.obj;cx.globalAlpha=.9;cx.strokeStyle=GO;cx.lineWidth=3;cx.beginPath();cx.arc(c.x,c.y,sel=='ego'?26:42,0,7);cx.stroke()}
- if(dg){[[.7,'主導'],[.47,'輔助'],[.2,'混沌'],[-.68,'壓下去']].forEach(([y,n])=>{if(n=='輔助'&&!(ty&&ty.d))return;const p=P3(DIR[dg.f][0]*rr(y),y,DIR[dg.f][1]*rr(y)),me=Math.abs(dg.y-y)<.13;cx.globalAlpha=me?.95:.45;cx.strokeStyle=I;cx.lineWidth=me?2.4:1.4;cx.setLineDash([4,4]);cx.beginPath();cx.arc(p.x,p.y,W<560?27:34,0,7);cx.stroke();cx.setLineDash([]);cx.fillStyle=I;cx.font=`600 14px "Noto Serif TC",serif`;const rt=p.x<W/2;cx.textAlign=rt?'left':'right';cx.fillText(n,p.x+(rt?1:-1)*(W<560?33:42),p.y+5)})}
+ if(dg){[[.7,'主導'],[.47,'輔助'],[.2,'混沌'],[-.68,'壓下去']].forEach(([y,n])=>{if(ty&&ty.d?n!='輔助'&&n!='混沌':n=='輔助')return;const p=P3(DIR[dg.f][0]*rr(y),y,DIR[dg.f][1]*rr(y)),me=Math.abs(dg.y-y)<.13;cx.globalAlpha=me?.95:.45;cx.strokeStyle=I;cx.lineWidth=me?2.4:1.4;cx.setLineDash([4,4]);cx.beginPath();cx.arc(p.x,p.y,W<560?27:34,0,7);cx.stroke();cx.setLineDash([]);cx.fillStyle=I;cx.font=`600 14px "Noto Serif TC",serif`;const rt=p.x<W/2;cx.textAlign=rt?'left':'right';cx.fillText(n,p.x+(rt?1:-1)*(W<560?33:42),p.y+5)})}
  cx.globalAlpha=cur?.7:lit('ziwo');g=cx.createRadialGradient(G.ego.x,G.ego.y,1,G.ego.x,G.ego.y,22);g.addColorStop(0,'#fff6d8');g.addColorStop(.35,GO);g.addColorStop(1,'rgba(217,181,102,0)');cx.fillStyle=g;cx.beginPath();cx.arc(G.ego.x,G.ego.y,22,0,7);cx.fill();
  ['E','I'].forEach(k=>{if(!ty&&!cur&&ly!=3&&!hub)return;const p=sm(G[k]),c=!ty||k==ty.a,o=(c?.92:.85)*(ty?(cur?.35:hub&&hub!=k?.3:ly&&ly!=3?.3:1):Math.max(lit(k),cur&&ses[cur].some(o=>o.w==k)?.9:0));path(p,col[k],ty?(c?4.5:2.6):ly==3?4:2.6,o,c?0:[4,7]);head(p[38],p[40],col[k],o,c&&ty?15:13)});
  if(cur)ses[cur].forEach((o,i)=>{const f=on<0||on==i?1:.25,k=o.w,c=FN.includes(k)||k=='I'||k=='E'?col[k]:k=='out'?null:GO;
@@ -255,7 +255,7 @@ const step=t=>{const dt=Math.min(50,t-t0);t0=t;const e=still.matches?1:1-Math.ex
  [rg,dk].forEach(o=>o.style.transform=`translate(${o.tx}px,${o.ty}px) translate(-50%,-50%)`);draw();if(vis)requestAnimationFrame(step)};
 /* ---- 狀態 ---- */
 const cd2=()=>`${AT[ty.a]}${HB[ty.d][0]}・${HB[ty.x][0]}輔助（${cd()}）`;
-const klass=()=>{theme();$('dict').classList.toggle('ty',!!ty);$('dict').classList.toggle('lkd',done());const T0=pv||ty;
+const klass=()=>{FN.forEach(k=>hubs[k].el.classList.toggle('fx',FX(k)));theme();$('dict').classList.toggle('ty',!!ty);$('dict').classList.toggle('lkd',done());const T0=pv||ty;
  K.forEach(k=>{const h=hubs[k],r=role(k),fn=FN.includes(k);h.el.innerHTML=fn?HB[k][0]+'<br>'+code(k)+(und(k)?'':`<span>${RN[r]}</span>`):HB[k][0]+(ty?`<span>${k==ty.a?'意識':'無意識'}</span>`:'<br>'+k);
   const low=ty&&(fn?'ti'.includes(r):k!=ty.a),gone=!fn&&!ty&&!cur&&ly!=3&&hub!=k,rel=cur?ses[cur].some((o,i)=>(on<0||on==i)&&(o.w==k||(o.w!='out'||on==i)&&o.s.rel.some(q=>q[0]==k))):hub?hub==k:!ly||LY[ly][1].includes(k);h.hid=gone;h.el.className='hub'+(fn?' fn':'')+(low?' low':'')+(gone?' off':rel?'':' dim')});
  for(const i in wo){const w=wo[i],hide=cur&&!['self','obj'].includes(i),rel=cur?0:hub?['lixing','feilixing'].includes(i)&&V[i][1][2][hub]:!ly||LY[ly][1].includes(i);w.hid=hide;w.el.className='wd'+(i=='obj'?' ob':'')+(i=='ziwo'?' zw':'lixing feilixing yixiang xiangzheng getihua toushe'.includes(i)?' mi':'')+(hide?' off':rel?'':' dim')}
@@ -264,7 +264,7 @@ const klass=()=>{theme();$('dict').classList.toggle('ty',!!ty);$('dict').classLi
  $('lay').hidden=!!cur;$('lay').innerHTML=LY.map((l,i)=>`<button type="button" data-l="${i}" aria-pressed="${ly==i&&!hub}">${l[0]}</button>`).join('');
  $('vw').innerHTML=[['側看',.06],['斜看',.42],['俯看',1.35]].map(([n,p])=>`<button type="button" data-p="${p}" aria-pressed="${Math.abs(pt-p)<.15}">${n}</button>`).join('');
  $('un').disabled=!hist.length;$('rs').disabled=!ty;$('tp').value=ty?cd():'';
- const St=ty?ty.d?ty.x?3:2:1:0;$('hint').hidden=!!cur||!!hub||!!ly;$('hint').innerHTML=msg||[sel?(sel=='ego'?'已選自我。再點<b>客體</b>，連成外傾。':'已選客體。再點<b>自我</b>，連成內傾。'):'<b>第 1 步</b>從<b>自我</b>拖到<b>客體</b>是外傾；反過來拖是內傾。',`<b>第 2 步</b>抓住一種功能往上拉，讓它分化成主導。`,`<b>第 3 步</b>再拉起旁邊一種，當作輔助。也可以停在這裡。`,St==3&&`<b>${cd2()}</b>位置已固定，可以隨便轉動。想調整就按<b>重來</b>。`][St];$('hint').className=msg?'wa':'';
+ const St=ty?ty.d?ty.x?3:2:1:0;$('hint').hidden=!!cur||!!hub||!!ly;$('hint').innerHTML=msg||[sel?(sel=='ego'?'已選自我。再點<b>客體</b>，連成外傾。':'已選客體。再點<b>自我</b>，連成內傾。'):'<b>第 1 步</b>從<b>自我</b>拖到<b>客體</b>是外傾；反過來拖是內傾。',`<b>第 2 步</b>抓住一種功能往上拉，讓它分化成主導。`,`<b>第 3 步</b>主導已固定。再拉起旁邊一種，當作輔助，也可以停在這裡。`,St==3&&`<b>${cd2()}</b>位置已固定，可以隨便轉動。想調整就按<b>重來</b>。`][St];$('hint').className=msg?'wa':'';
  $('back').hidden=!cur&&!hub;$('back').textContent=ty?'回到'+cn():'回到全圖';
  $('key').innerHTML=cur?'圓圈：這個意思的位置。<br>點線：有關，但不等於。':ty?(ty.d?(ty.x?'拖哪裡都能轉動。<br>':'')+'高：有意識。低：無意識。<br>紅線：壓住對立的功能。':'四種功能一片混沌，<br>介於意識和無意識之間。'):'拖曳空白處可以轉動。<br>功能圓球可以上下拉。'};
 const assoc=id=>{const a=AS[id];if(!a)return'';return`<div class="as"><h3>大眾看到這個詞，想到什麼</h3><ul>${a[1].map(([w,p])=>`<li><span>${w}</span><i style="--p:${p/40*100}%"></i><b>${Math.round(p)}%</b></li>`).join('')}</ul><p>${OB[id]}</p><p class="ref">只列前六名。依公開的 ${a[0]} 筆回答計算（SWOW-ZH）；解讀是編者寫的。</p></div>`};
@@ -298,10 +298,10 @@ let mt=0;const say=t=>{msg=t;klass();clearTimeout(mt);mt=setTimeout(()=>{msg='';
 const join=a=>setT({a,d:ty?ty.d:null,x:ty?ty.x:null});
 const LK_='已經分化完成，位置固定了。想調整就按<b>重來</b>。',tap=k=>{if(done()){if(k=='ego')return open('ziwo');return say(LK_)}if(cur||hub||ly){clear();ly=0;upd()}if(sel&&sel!=k)return join(sel=='ego'?'E':'I');sel=sel==k?null:k;klass();kick()};
 /* 拉到高度 y 放手，會變成什麼 */
+const FX=f=>!!(ty&&ty.d&&(f==ty.d||f==OPP[ty.d])),FX_='主導已經分化，位置固定了。現在只能拉旁邊兩種，想換主導就按<b>重來</b>。'; // 第 3 步：主導和弱勢不再移動
 const res=(f,y)=>{if(!ty)return null;const {a,d,x}=ty;if(!d)return y>.42?{a,d:f,x:null}:y<-.1?{a,d:OPP[f],x:null}:{...ty};
- if(f==d)return y>.45?{...ty}:y<-.1?{a,d:OPP[f],x}:{a,d:null,x:null};if(f==OPP[d])return y>.45?{a,d:f,x}:y<-.3?{...ty}:{a,d:null,x:null};
- return y>.6?{a,d:f,x:d}:y>.33?{a,d,x:f}:y<.02?{a,d,x:OPP[f]}:{a,d,x:null}};
-const key=(f,up)=>{if(done())return say(LK_);if(!ty)return say('先連接<b>自我</b>和<b>客體</b>。');const r=role(f),y=up?{m:.7,u:.47,t:.47,a:.7,i:.7}[r]:{d:.2,a:.2,m:-.5,u:-.2}[r];if(y!==undefined){const had=document.activeElement;setT(res(f,y));had&&had.focus()}};
+ return !FX(f)&&y>.33?{a,d,x:f}:{...ty}}; // 只能成為輔助，或維持未分化
+const key=(f,up)=>{if(done())return say(LK_);if(!ty)return say('先連接<b>自我</b>和<b>客體</b>。');if(FX(f))return say(FX_);const r=role(f),y=up?{m:.7,u:.47}[r]:{m:-.5}[r];if(y!==undefined){const had=document.activeElement;setT(res(f,y));had&&had.focus()}};
 FN.forEach(k=>hubs[k].el.addEventListener('keydown',e=>{if(e.key=='ArrowUp'||e.key=='ArrowDown'){e.preventDefault();key(k,e.key=='ArrowUp')}}));
 const on2=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b)f(b.dataset)});
 $('un').addEventListener('click',()=>{if(hist.length)setT(hist.pop(),1)});$('rs').addEventListener('click',()=>setT(null));
@@ -317,10 +317,10 @@ $('q').addEventListener('input',()=>{const v=$('q').value.trim();if(!v){clear();
  for(const x of D){const i=x.s.findIndex(s=>(s.t+s.e).includes(v));if(i>=0)return open(x.id,i)}
  const q=D.find(d=>v.includes(d.w));if(q)return open(q.id);clear();upd();$('body').insertAdjacentHTML('afterbegin',`<p class="mis"><b>「${E(v)}」尚未收錄。</b></p>`)});
 net.addEventListener('pointerdown',e=>{if(e.target.closest('#vw,#back')||e.button)return;const el=e.target.closest('button'),bx=net.getBoundingClientRect(),pt0={x:e.clientX-bx.left,y:e.clientY-bx.top},sx=e.clientX,sy=e.clientY,y0=yaw,p0=pit,ms=e.pointerType=='mouse';if(el)el.moved=false;
- const L=done(),f=!L&&el&&FN.find(k=>hubs[k].el==el),lf=L?null:el==eh?'ego':el==wo.obj.el?'obj':null,fy=f?V3(f)[1]:0,near=(p,q,r)=>Math.hypot(p.x-q.x,p.y-q.y)<r;let go1=0;
- const mv=v=>{const dx=v.clientX-sx,dy=v.clientY-sy;if(!go1&&Math.hypot(dx,ms||f||lf?dy:0)<6)return;if(!go1){go1=1;touched=true;if(el)el.moved=true;if(f||lf){if(cur||hub||ly){clear();ly=0;upd()}sel=null}}
+ const L=done(),f0=!L&&el&&FN.find(k=>hubs[k].el==el),hold=f0&&FX(f0),f=hold?null:f0,lf=L?null:el==eh?'ego':el==wo.obj.el?'obj':null,fy=f?V3(f)[1]:0,near=(p,q,r)=>Math.hypot(p.x-q.x,p.y-q.y)<r;let go1=0;
+ const mv=v=>{const dx=v.clientX-sx,dy=v.clientY-sy;if(!go1&&Math.hypot(dx,ms||f||lf?dy:0)<6)return;if(!go1){go1=1;touched=true;if(el)el.moved=true;if(hold)say(FX_);if(f||lf){if(cur||hub||ly){clear();ly=0;upd()}sel=null}}
   if(lf){lk={from:lf,p:{x:pt0.x+dx,y:pt0.y+dy}};return kick()}
-  if(f){if(!ty){if(!msg)say('先連接<b>自我</b>和<b>客體</b>，功能才能分化。');return}dg={f,y:HY(fy-dy/(G.R*Math.max(.55,Math.cos(pit))))};const n=res(f,dg.y);if(!same(n,pv||ty)){pv=n;klass()}return kick()}
+  if(f){if(!ty){if(!msg)say('先連接<b>自我</b>和<b>客體</b>，功能才能分化。');return}const hy=HY(fy-dy/(G.R*Math.max(.55,Math.cos(pit))));dg={f,y:ty.d?Math.max(RY.u,Math.min(RY.a,hy)):hy};const n=res(f,dg.y);if(!same(n,pv||ty)){pv=n;klass()}return kick()}
   rot=1;yt=y0+dx/170;if(ms)pt=Math.max(.02,Math.min(1.5,p0+dy/220));kick()},
  up=v=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);if(lk){const a=lk.from=='ego'?near(lk.p,G.obj,64):near(lk.p,G.ego,58);const k=lk.from;lk=null;if(a&&v.type=='pointerup')join(k=='ego'?'E':'I');else say(k=='ego'?'要拖到<b>客體</b>才會連上。':'要拖到<b>自我</b>才會連上。')}
   if(dg){const n=pv;dg=null;pv=null;if(n&&v.type=='pointerup'&&!same(n,ty))setT(n);else klass()}if(rot){rot=null;klass()}kick()};
